@@ -299,11 +299,11 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
 .film-osd i { width: 12px; height: 12px; border-radius: 50%; background: #FF2D20; animation: rec 1.1s steps(1) infinite; }
 .film-osd span { margin-left: auto; }
 @keyframes rec { 50% { opacity: 0; } }
-.film-fire, .film-smoke { opacity: 0; transition: opacity .3s .35s; }
+.film-fire, .film-smoke { opacity: 0; transition: opacity .25s; box-sizing: border-box; }
 .film-smoke { border-color: #FFC24A; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
 .film-smoke span { background: #FFC24A; color: #1B2430; left: auto; right: 100%; bottom: auto; top: -2px; margin: 0 6px 0 0; }
 .film-fire span { left: 100%; bottom: auto; top: -2px; margin: 0 0 0 6px; }
-.landed .film-osd, .landed .film-fire, .landed .film-smoke { opacity: 1; }
+.landed .film-osd, .seen .film-fire, .seen .film-smoke { opacity: 1; }
 /* размытие под текстом: та же картинка, размытая заранее; границу --cut двигает film.js */
 .film-soft { position: absolute; inset: 0; background: linear-gradient(rgba(13,18,24,.55), rgba(13,18,24,.55)), url(../otezd/soft.webp) 62% 78% / cover;
   -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--cut, 54%) - 8%), transparent calc(var(--cut, 54%) + 8%)); mask-image: linear-gradient(90deg, #000 calc(var(--cut, 54%) - 8%), transparent calc(var(--cut, 54%) + 8%)); }
@@ -327,7 +327,7 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
   /* от левого края текста до монитора (он начинается на 52 % ширины) минус зазор */
   .film-copy:nth-last-of-type(-n+2) h2, .film-copy:nth-last-of-type(-n+2) p { max-width: calc(52vw - max(24px, (100vw - var(--wrap)) / 2 + 24px) - 48px); }
   /* предпоследний текст виден, пока монитор ещё едет и стоит левее */
-  .film-copy:nth-last-of-type(2) p { max-width: calc(42vw - max(24px, (100vw - var(--wrap)) / 2 + 24px) - 24px); }
+  .film-copy:nth-last-of-type(2) p { max-width: max(230px, calc(31.5vw - max(24px, (100vw - var(--wrap)) / 2 + 24px) - 8px)); }
 }
 @media (max-width: 900px) {
   .film-soft { -webkit-mask-image: linear-gradient(0deg, #000 calc(var(--cut, 52%) - 8%), transparent calc(var(--cut, 52%) + 8%)); mask-image: linear-gradient(0deg, #000 calc(var(--cut, 52%) - 8%), transparent calc(var(--cut, 52%) + 8%)); }

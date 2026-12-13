@@ -16,6 +16,14 @@
   const RATIO = canvas.width / canvas.height;
   const END = 0.84; // к этой доле прокрутки монитор на месте, а ролик дошёл до конца
   const frames = new Array(N);
+  // рамки с кадра 29: углы в точках картинки 1088×800 (x1, y1, x2, y2).
+  // FIRE — находка модели v9 на участке 256×256 вокруг очага, пятое число — её уверенность.
+  // SMOKE — нарисована по видимому облаку, это не находка модели.
+  const FROM = 28;
+  const FIRE = [[621,560,649,586,0.8],[621,562,650,587,0.73],[621,557,650,586,0.81],[621,549,650,586,0.78],[621,548,650,586,0.81],[621,550,650,587,0.84],[620,543,650,586,0.83],[620,535,650,587,0.85],[618,547,651,587,0.85],[618,548,651,587,0.82],[618,547,650,587,0.86],[619,540,650,587,0.84],[618,532,651,587,0.85],[619,538,650,587,0.84],[619,550,651,587,0.83],[618,542,650,587,0.83],[618,540,651,587,0.83],[618,543,650,588,0.81],[618,539,651,588,0.83],[617,543,651,588,0.82]];
+  const SMOKE = [[560,285,697,530],[558,272,705,530],[556,258,713,530],[550,248,716,530],[543,238,719,530],[537,228,722,530],[534,218,726,530],[531,208,731,530],[528,198,735,530],[525,181,738,530],[523,164,742,530],[520,147,745,530],[518,133,746,530],[516,119,747,530],[514,105,748,530],[510,91,749,530],[506,78,751,530],[502,64,752,530],[499,53,752,530],[496,42,752,530]];
+  const fireBox = film.querySelector(".film-fire"), smokeBox = film.querySelector(".film-smoke");
+  const fireTag = fireBox.querySelector("span");
   let base = null, cur = -1, want = 0;
 
   const image = (src) => new Promise((ok) => {
@@ -34,6 +42,26 @@
     cur = k;
     ctx.drawImage(base, 0, 0);
     if (frames[k]) ctx.drawImage(frames[k], PATCH[0], PATCH[1]);
+  }
+
+  // картинка в мониторе обрезана как object-fit: cover (62% 78%) — рамки считаем так же
+  function put(el, b, k, ox, oy) {
+    const top = Math.max(6, oy + b[1] * k);
+    el.style.left = `${ox + b[0] * k}px`;
+    el.style.top = `${top}px`;
+    el.style.width = `${(b[2] - b[0]) * k}px`;
+    el.style.height = `${oy + b[3] * k - top}px`;
+  }
+  function boxes(w, h) {
+    const i = want - FROM;
+    stick.classList.toggle("seen", i >= 0);
+    if (i < 0) return;
+    const k = Math.max(w / canvas.width, h / canvas.height);
+    const ox = (w - canvas.width * k) * 0.62, oy = (h - canvas.height * k) * 0.78;
+    const f = FIRE[Math.min(i, FIRE.length - 1)];
+    put(fireBox, f, k, ox, oy);
+    put(smokeBox, SMOKE[Math.min(i, SMOKE.length - 1)], k, ox, oy);
+    fireTag.textContent = `FIRE ${f[4].toFixed(2).replace(".", ",")}`;
   }
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -84,6 +112,7 @@
     mon.style.top = `${Y}px`;
     mon.style.width = `${W}px`;
     mon.style.height = `${H}px`;
+    boxes(canvas.clientWidth, canvas.clientHeight);
     // размыта та часть картинки, которая сейчас под текстом: слева, на телефоне снизу
     const cut = vw <= 900 ? (Y + H - vh * 0.48) / H * (1 - e) : (vw * 0.54 - X) / W - 0.12 * e;
     mon.style.setProperty("--cut", `${(cut * 100).toFixed(1)}%`);
