@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Камеры и сервер — Прометей</title>
+<meta name="description" content="Какие камеры подходят Прометею, на какую дальность они видят и какой компьютер нужен под ваше число камер.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preload" href="assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="Прометей — на главную">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34"><span>Прометей</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+    <nav id="menu" class="menu" aria-label="Основное меню">
+      <a href="kak-rabotaet.html">Как работает</a><a href="oborudovanie.html" aria-current=page>Камеры и сервер</a><a href="ispytaniya.html">Испытания</a><a href="ceny.html">Цены</a><a href="partneram.html">Партнёрам</a>
+      <a class="btn btn-quiet" href="https://prometeynn.ru/">Вход для партнёров</a>
+      <a class="btn btn-signal" href="kontakty.html#demo">Запросить демо</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="pagehead">
+  <div class="wrap">
+    <h1>Камеры и сервер</h1>
+    <p class="lead">Камеры, которые у вас уже висят, почти всегда подходят. Компьютер считается по числу камер — попробуйте.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:24px">
+  <div class="wrap">
+    <form id="calc" class="calc" onsubmit="return false">
+      <div style="display:grid;gap:18px">
+        <label>Камер на объекте: <span id="n-val">8</span>
+          <input type="range" name="n" min="1" max="90" value="8"></label>
+        <label>Из них с «Дальними очагами»
+          <input type="number" name="far" min="0" max="90" value="0" inputmode="numeric"></label>
+        <label>Видеокарта NVIDIA
+          <select name="gpu"><option value="no">Нет — анализ на процессоре</option><option value="yes">Да</option></select></label>
+        <label>Поток камер
+          <select name="stream"><option value="1080">Основной 1920×1080</option><option value="720">Второй 1280×720</option></select></label>
+        <label>Кодек
+          <select name="codec"><option value="h264">H.264</option><option value="h265">H.265</option></select></label>
+        <label>Движение в кадре
+          <select name="scene"><option value="typical">Как в офисе или на складе: примерно треть камер</option><option value="busy">Постоянно: конвейер, проходная, торговый зал</option></select></label>
+      </div>
+      <div class="res" aria-live="polite"><output></output></div>
+    </form>
+    <p class="muted small" style="margin-top:14px">Считаем по своим замерам, точность ±20 %. Установщик в конце сам замеряет компьютер и пишет, сколько камер он потянет. Таблицы — ниже.</p>
+  </div>
+</section>
+
+<section class="band concrete">
+  <div class="wrap text">
+    <h2>Камеры</h2>
+    <p>Подойдёт IP-камера или регистратор с RTSP либо ONVIF. Для анализа берите второй поток 1280×720, 10–15 кадров в секунду, H.264. С H.265 часть камер отдаёт поток, который плохо декодируется, а сервер тянет на 15–20 % меньше камер. 4K точности не добавляет: кадр всё равно уменьшается до 1920 по ширине.</p>
+    <p>На камере заведите отдельного пользователя только для просмотра. Высота 3–6 метров, наклон вниз 15–30°, потолок — не больше трети кадра: дым поднимается и первым виден над очагом. Солнце, прожекторы и открытые ворота держите вне кадра.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>На какую дальность видит камера</h2>
+    <p class="text">«Очаг 1 м» — начинающееся горение, по нему проектируют зону. «Облако 3 м» — развившийся пожар. Режим «Дальние очаги» разбирает кадр по частям и видит дальше, но нагружает сервер втрое.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Объектив</th><th class="num">Угол обзора</th><th class="num">Ширина зоны на 10 м</th><th class="num">Очаг 1 м</th><th class="num">Очаг 1 м, «Дальние очаги»</th><th class="num">Облако дыма 3 м</th></tr></thead>
+        <tbody>
+          <tr><th>2,8 мм</th><td class="num">≈100°</td><td class="num">24 м</td><td class="num">до 18 м</td><td class="num">до 27 м</td><td class="num">до 54 м</td></tr>
+          <tr><th>3,6 мм</th><td class="num">≈85°</td><td class="num">18 м</td><td class="num">до 23 м</td><td class="num">до 35 м</td><td class="num">до 70 м</td></tr>
+          <tr><th>4 мм</th><td class="num">≈80°</td><td class="num">17 м</td><td class="num">до 25 м</td><td class="num">до 38 м</td><td class="num">до 76 м</td></tr>
+          <tr><th>6 мм</th><td class="num">≈55°</td><td class="num">10 м</td><td class="num">до 41 м</td><td class="num">до 61 м</td><td class="num">до 120 м</td></tr>
+          <tr><th>8 мм</th><td class="num">≈42°</td><td class="num">8 м</td><td class="num">до 56 м</td><td class="num">до 83 м</td><td class="num">до 165 м</td></tr>
+          <tr><th>12 мм</th><td class="num">≈28°</td><td class="num">5 м</td><td class="num">до 86 м</td><td class="num">до 128 м</td><td class="num">до 255 м</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small text">Для потока от 1280×720 и модели v9. Туман, серый дым на сером фоне и встречный свет уменьшают дальность, закладывайте запас 20–30 %. Ночью — не дальше ИК-подсветки, обычно 20–40 м.</p>
+  </div>
+</section>
+
+<section class="band concrete">
+  <div class="wrap">
+    <h2>Сколько камер тянет компьютер</h2>
+    <p class="text">Камеры 2 Мп, поток 1920×1080 H.264. «Типичный объект» — когда движение одновременно видит примерно треть камер, как на складе или в офисе. Если движение постоянное — конвейер, торговый зал — считайте по столбцу «гарантированно».</p>
+    <h3>Без видеокарты</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Процессор</th><th class="num">Гарантированно</th><th class="num">Типичный объект</th><th>Память, диск</th></tr></thead>
+        <tbody>
+          <tr><th>Мини-ПК на Intel N100</th><td class="num">2</td><td class="num">3</td><td>8 ГБ, SSD 256 ГБ</td></tr>
+          <tr><th>Core i3-12100 / 13100</th><td class="num">5</td><td class="num">8</td><td>8 ГБ, SSD 256 ГБ</td></tr>
+          <tr><th>Core i5-12400 / 13400</th><td class="num">7</td><td class="num">12</td><td>16 ГБ, SSD 256 ГБ</td></tr>
+          <tr><th>Core i5-13500 / 14500</th><td class="num">14</td><td class="num">21</td><td>16 ГБ, SSD 512 ГБ</td></tr>
+          <tr><th>Core i7-13700 / 14700</th><td class="num">16</td><td class="num">26</td><td>16 ГБ, SSD 512 ГБ</td></tr>
+          <tr><th>Ryzen 9 7950X</th><td class="num">26</td><td class="num">41</td><td>32 ГБ, SSD 1 ТБ</td></tr>
+          <tr><th>Сервер 2× Xeon Silver, 16 ядер каждый</th><td class="num">36</td><td class="num">54</td><td>32 ГБ, SSD 1 ТБ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:32px">С видеокартой NVIDIA</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Конфигурация</th><th class="num">Поток 1080p: гарант. / типично</th><th class="num">Поток 720p: гарант. / типично</th></tr></thead>
+        <tbody>
+          <tr><th>Core i5-12400 + RTX 3050 8 ГБ</th><td class="num">20 / 23</td><td class="num">20 / 48</td></tr>
+          <tr><th>Core i7-13700 + RTX 3060 12 ГБ</th><td class="num">27 / 50</td><td class="num">27 / 68</td></tr>
+          <tr><th>Core i7-13700 + RTX 4060 Ti 16 ГБ</th><td class="num">34 / 50</td><td class="num">34 / 85</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small text">На процессорах без инструкций VNNI (Intel Core 11-го поколения и более ранние, Ryzen 5000 и более ранние) облегчённая модель работает медленнее — берите на 20 % мощнее. Нужны Windows 10/11, Windows Server 2016–2025 или Ubuntu 22.04/24.04, от 8 ГБ памяти и SSD.</p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="fbrand"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Прометей</span></div>
+    <ul class="flinks"><li><a href="kak-rabotaet.html">Как работает</a></li><li><a href="oborudovanie.html">Камеры и сервер</a></li><li><a href="ispytaniya.html">Испытания</a></li><li><a href="ceny.html">Цены</a></li><li><a href="partneram.html">Партнёрам</a></li><li><a href="kontakty.html">Контакты</a></li><li><a href="pravila.html">Правила и данные</a></li><li><a href="https://prometeynn.ru/">Вход для партнёров</a></li></ul>
+    <div class="fnote">
+      <p>Прометей дополняет, но не заменяет сертифицированную пожарную сигнализацию.</p>
+      <p>Модель обучена на открытых наборах D-Fire (CC0), FASDD (CC BY 4.0, Wang M. et al.),
+      Indoor Fire Smoke (CC BY 4.0, Arya Krisna Putra), видео NIST (общественное достояние) и наших съёмках.
+      Шрифты Golos Text и JetBrains Mono — SIL OFL 1.1, 3D-сцена — ассеты Poly Haven (CC0).</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

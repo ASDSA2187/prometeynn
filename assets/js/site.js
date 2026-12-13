@@ -1,0 +1,116 @@
+// Прометей — поведение сайта: меню, кадр камеры, форма заявки, подбор сервера.
+(() => {
+  // меню на телефоне
+  const burger = document.querySelector(".burger");
+  const menu = document.getElementById("menu");
+  if (burger && menu) {
+    burger.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      burger.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  // кадр камеры: при наведении плавно приближается и чуть сдвигается за курсором
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".cam-frame").forEach((frame) => {
+    const move = frame.querySelector(".cam-move");
+    if (!move || still) return;
+    frame.addEventListener("mousemove", (e) => {
+      const r = frame.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;   // -0.5 … 0.5
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      move.style.setProperty("--px", `${(-x * 2.4).toFixed(2)}%`);
+      move.style.setProperty("--py", `${(-y * 2.4).toFixed(2)}%`);
+    });
+    frame.addEventListener("mouseleave", () => {
+      move.style.setProperty("--px", "0");
+      move.style.setProperty("--py", "0");
+    });
+  });
+
+  // форма заявки: сайт без сервера, письмо собирается в почтовой программе посетителя
+  // shortcut: заявка уходит через mailto; если понадобится приём без почтовой программы — обработчик на сервере
+  document.querySelectorAll("form[data-mailto]").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const lines = [];
+      for (const [k, v] of data.entries()) {
+        const label = form.querySelector(`[name="${k}"]`)?.dataset.label || k;
+        if (String(v).trim()) lines.push(`${label}: ${v}`);
+      }
+      const subject = form.dataset.subject || "Заявка с сайта Прометея";
+      location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      const msg = form.querySelector(".formmsg");
+      if (msg) msg.classList.add("on");
+    });
+  });
+
+  // подбор сервера: данные из таблиц инструкции по установке, раздел 2.1
+  const calc = document.getElementById("calc");
+  if (calc) {
+    // [название, камер гарантированно, камер типично] — без видеокарты, с INT8-моделью, 1080p H.264 15 к/с
+    const cpu = [
+      ["Мини-ПК на Intel N100", 2, 3, "8 ГБ, SSD 256 ГБ"],
+      ["Core i3-12100 / 13100", 5, 8, "8 ГБ, SSD 256 ГБ"],
+      ["Core i5-12400 / 13400", 7, 12, "16 ГБ, SSD 256 ГБ"],
+      ["Core i5-13500 / 14500", 14, 21, "16 ГБ, SSD 512 ГБ"],
+      ["Core i7-13700 / 14700", 16, 26, "16 ГБ, SSD 512 ГБ"],
+      ["Ryzen 9 7950X", 26, 41, "32 ГБ, SSD 1 ТБ"],
+      ["Сервер 2× Xeon Silver (16 ядер каждый)", 36, 54, "32 ГБ, SSD 1 ТБ"],
+    ];
+    // с видеокартой: [название, 1080p гарант., 1080p типично, 720p гарант., 720p типично]
+    const gpu = [
+      ["Core i5-12400 + RTX 3050 8 ГБ", 20, 23, 20, 48, "16 ГБ, SSD 512 ГБ"],
+      ["Core i7-13700 + RTX 3060 12 ГБ", 27, 50, 27, 68, "32 ГБ, SSD 512 ГБ"],
+      ["Core i7-13700 + RTX 4060 Ti 16 ГБ", 34, 50, 34, 85, "32 ГБ, SSD 1 ТБ"],
+    ];
+    const out = calc.querySelector("output");
+    const nOut = calc.querySelector("#n-val");
+    const update = () => {
+      const f = new FormData(calc);
+      const n = Number(f.get("n"));
+      const far = Math.min(Number(f.get("far")) || 0, n);
+      const busy = f.get("scene") === "busy";
+      const s720 = f.get("stream") === "720";
+      const h265 = f.get("codec") === "h265";
+      const useGpu = f.get("gpu") === "yes";
+      nOut.textContent = n;
+      // камера с «Дальними очагами» считается за 3 обычных
+      const load = n + far * 2;
+      let k = 1;
+      if (s720) k *= 1.15;
+      if (h265) k *= 0.83;
+      let pick = null;
+      if (useGpu) {
+        pick = gpu.find((g) => Math.floor((s720 ? (busy ? g[3] : g[4]) : (busy ? g[1] : g[2])) * (h265 ? 0.83 : 1)) >= load);
+        if (pick) pick = [pick[0], pick[5]];
+      } else {
+        pick = cpu.find((c) => Math.floor((busy ? c[1] : c[2]) * k) >= load);
+        if (pick) pick = [pick[0], pick[3]];
+      }
+      out.innerHTML = pick
+        ? `<h3>${pick[0]}</h3><p class="kit">Память и диск: ${pick[1]}</p>
+           <p>Нагрузка: ${n} ${n === 1 ? "камера" : n < 5 ? "камеры" : "камер"}${far ? `, из них ${far} с «Дальними очагами» (считаются втрое)` : ""}.</p>
+           <p class="muted small">Расчёт по таблицам инструкции, точность ±20 %. Установщик в конце сам замеряет компьютер и пишет, сколько камер он потянет.</p>`
+        : `<h3>Нужно несколько серверов</h3><p>Столько камер один компьютер не потянет. Разделите объект на несколько серверов по 50–80 камер — все подключаются к одному Прометей Центру.</p>`;
+    };
+    calc.addEventListener("input", update);
+    update();
+  }
+  // пульт охраны: шаги в тексте переключают состояние стены камер
+  const wall = document.querySelector(".post-wall");
+  const steps = document.querySelectorAll(".step");
+  if (wall && steps.length) {
+    const set = (n) => {
+      for (let i = 1; i <= steps.length; i++) wall.classList.toggle("s" + i, i <= n);
+      steps.forEach((s) => s.classList.toggle("on", Number(s.dataset.step) === n));
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) set(Number(e.target.dataset.step)); });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach((s) => io.observe(s));
+    set(1);
+  }
+})();

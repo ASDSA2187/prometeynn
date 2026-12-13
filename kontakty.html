@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты — Прометей</title>
+<meta name="description" content="Запросить демо Прометея, расчёт стоимости или помощь с камерами и сервером.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preload" href="assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="Прометей — на главную">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34"><span>Прометей</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+    <nav id="menu" class="menu" aria-label="Основное меню">
+      <a href="kak-rabotaet.html">Как работает</a><a href="oborudovanie.html">Камеры и сервер</a><a href="ispytaniya.html">Испытания</a><a href="ceny.html">Цены</a><a href="partneram.html">Партнёрам</a>
+      <a class="btn btn-quiet" href="https://prometeynn.ru/">Вход для партнёров</a>
+      <a class="btn btn-signal" href="kontakty.html#demo">Запросить демо</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="pagehead">
+  <div class="wrap">
+    <h1>Контакты</h1>
+    <p class="lead">Для расчёта хватит числа камер и пары слов об объекте. Отвечаем в рабочие дни.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:24px">
+  <div class="wrap split">
+    <div>
+      <h2 id="demo">Заявка</h2>
+      <form class="form" data-mailto="info@prometeynn.ru" data-subject="Заявка с сайта Прометея">
+        <label>Имя <input name="name" data-label="Имя" required autocomplete="name"></label>
+        <label>Организация <input name="org" data-label="Организация" autocomplete="organization"></label>
+        <label>Телефон или почта для ответа <input name="contact" data-label="Контакт" required></label>
+        <label>Что нужно
+          <select name="topic" data-label="Тема">
+            <option>Демо на 30 дней</option><option>Расчёт стоимости</option><option>Подбор сервера и камер</option><option>Стать партнёром</option><option>Другое</option>
+          </select></label>
+        <label>Объект и камеры <textarea name="msg" data-label="Сообщение" placeholder="Например: склад 2000 м², 12 камер Hikvision, регистратор"></textarea></label>
+        <label class="check"><input type="checkbox" required> <span>Согласен на обработку данных из формы для ответа на заявку по <a href="pravila.html#dannye">политике конфиденциальности</a></span></label>
+        <div><button class="btn btn-signal" type="submit">Отправить заявку</button></div>
+        <p class="formmsg">Открылась почтовая программа с готовым письмом — проверьте и отправьте его. Если ничего не открылось, напишите на info@prometeynn.ru.</p>
+      </form>
+    </div>
+    <div>
+      <h2>Связь</h2>
+      <dl class="facts one">
+        <div><dt>Почта</dt><dd><a href="mailto:info@prometeynn.ru">info@prometeynn.ru</a></dd></div>
+        <div><dt>Партнёрам</dt><dd><a href="https://prometeynn.ru/">Вход в Прометей Центр</a></dd></div>
+        <div><dt>Реквизиты</dt><dd class="small">ООО Фирма «Прометей», ИНН 5263023712, ОГРН 1025204412782, 603040, г. Нижний Новгород, Союзный пр-кт, д. 7А</dd></div>
+      </dl>
+      <p class="muted small">Форма не отправляет данные на сервер сайта: она собирает письмо в вашей почтовой программе.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="fbrand"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Прометей</span></div>
+    <ul class="flinks"><li><a href="kak-rabotaet.html">Как работает</a></li><li><a href="oborudovanie.html">Камеры и сервер</a></li><li><a href="ispytaniya.html">Испытания</a></li><li><a href="ceny.html">Цены</a></li><li><a href="partneram.html">Партнёрам</a></li><li><a href="kontakty.html">Контакты</a></li><li><a href="pravila.html">Правила и данные</a></li><li><a href="https://prometeynn.ru/">Вход для партнёров</a></li></ul>
+    <div class="fnote">
+      <p>Прометей дополняет, но не заменяет сертифицированную пожарную сигнализацию.</p>
+      <p>Модель обучена на открытых наборах D-Fire (CC0), FASDD (CC BY 4.0, Wang M. et al.),
+      Indoor Fire Smoke (CC BY 4.0, Arya Krisna Putra), видео NIST (общественное достояние) и наших съёмках.
+      Шрифты Golos Text и JetBrains Mono — SIL OFL 1.1, 3D-сцена — ассеты Poly Haven (CC0).</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

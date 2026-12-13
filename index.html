@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прометей</title>
+<meta name="description" content="Программа для вашего сервера: смотрит в уже установленные камеры и поднимает тревогу при дыме и огне. Без облака.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preload" href="assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="Прометей — на главную">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34"><span>Прометей</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+    <nav id="menu" class="menu" aria-label="Основное меню">
+      <a href="kak-rabotaet.html">Как работает</a><a href="oborudovanie.html">Камеры и сервер</a><a href="ispytaniya.html">Испытания</a><a href="ceny.html">Цены</a><a href="partneram.html">Партнёрам</a>
+      <a class="btn btn-quiet" href="https://prometeynn.ru/">Вход для партнёров</a>
+      <a class="btn btn-signal" href="kontakty.html#demo">Запросить демо</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="film" data-frames="24" data-src="assets/film/f_{n}.jpg" data-det="assets/film/det.json" data-det-from="0.68" aria-label="Ночной склад: в проходе загорается паллета, Прометей поднимает тревогу">
+  <div class="film-stick">
+    <canvas role="img" aria-label="Рендер ночного склада: проход между стеллажами, у паллеты начинается пожар, дым поднимается к потолку"></canvas>
+    <div class="film-osd"><span class="dot" aria-hidden="true"></span>КАМ-03</div>
+    <div class="film-copy on" data-from="0" data-to="0.34">
+      <div class="wrap">
+        <h1>Камеры склада сами замечают дым и огонь</h1>
+        <p class="lead">Прометей — программа для вашего сервера. Она смотрит в камеры, которые у вас уже висят, и через несколько секунд поднимает тревогу на посту охраны. Облака нет: снимок и клип тревоги уходят только тем, кому вы сами настроите оповещения.</p>
+        <div class="actions">
+          <a class="btn btn-signal" href="kontakty.html#demo">Попробовать 30 дней</a>
+          <a class="btn btn-quiet" href="kak-rabotaet.html">Как это работает</a>
+        </div>
+      </div>
+    </div>
+    <div class="film-copy" data-from="0.34" data-to="0.68">
+      <div class="wrap">
+        <h2>Третий час ночи. В проходе тлеет паллета</h2>
+        <p class="lead">Дым поднимается к потолку двенадцатиметрового склада. До извещателя он дойдёт не скоро, а охранник смотрит в другую камеру.</p>
+      </div>
+    </div>
+    <div class="film-copy" data-from="0.68" data-to="1.01">
+      <div class="wrap">
+        <h2>Прометей уже видит</h2>
+        <p class="lead">Нейросеть нашла дым на кадре третьей камеры, проверила, что он держится и не тает, и подняла тревогу.</p>
+      </div>
+    </div>
+    <div class="film-alarm" data-from="0.8" aria-hidden="true">
+      <b>Тревога: КАМ-03, проход 4</b>
+      <p>Дым на третьей камере. Звук на посту, сообщение в MAX и на почту.</p>
+      <p class="small muted" style="margin-top:8px">Склад — 3D-рендер, рамки нарисовала модель Прометея v9 на этих кадрах.</p>
+    </div>
+    <span class="film-hint">Прокрутите вниз</span>
+  </div>
+</section>
+
+<section class="post" aria-label="Как тревога выглядит на посту охраны">
+  <div class="wrap post-in">
+    <div>
+      <h2>Ночь на складе, пост охраны</h2>
+      <div class="step" data-step="1">
+        <h3>Всё спокойно</h3>
+        <p>Шесть камер на экране, ничего не происходит. Прометей смотрит в каждую два раза в секунду и пропускает кадры, где ничего не меняется. Шестая камера не отвечает — об этом охрана тоже узнает.</p>
+      </div>
+      <div class="step" data-step="2">
+        <h3>В проходе что-то изменилось</h3>
+        <p>На третьей камере появилось движение и серое пятно у паллет. Кадр уходит нейросети.</p>
+      </div>
+      <div class="step" data-step="3">
+        <h3>Нейросеть нашла огонь и дым</h3>
+        <p>Тревоги ещё нет. Дым должен продержаться 6 секунд и не растаять, огонь — 2 секунды. Так отсеиваются пар, пыль и блики фар.</p>
+      </div>
+      <div class="step" data-step="4">
+        <h3>Тревога</h3>
+        <p>На посту звук и карточка со снимком. Охранник нажимает «Пожар» или «Ложная». Сообщение уже ушло в MAX и на почту, а если за 3 минуты никто не ответил — старшему смены.</p>
+      </div>
+    </div>
+
+    <div class="post-wall s1">
+      <div class="wall-grid">
+        <figure class="wt"><img src="assets/img/cam-zal-1.jpg" alt="" width="640" height="360" loading="lazy"><figcaption><span class="dot" aria-hidden="true"></span>КАМ-01 Зал</figcaption></figure>
+        <figure class="wt"><img src="assets/img/cam-zal-2.jpg" alt="" width="640" height="360" loading="lazy"><figcaption><span class="dot" aria-hidden="true"></span>КАМ-02 Приямок</figcaption></figure>
+        <figure class="wt hot">
+          <img src="assets/img/cam-sklad-960.jpg" alt="Камера склада: у паллет горит коробка, над ней дым" width="960" height="540" loading="lazy">
+          <div class="det side" style="left:34.1%;top:17.6%;width:9.9%;height:28.3%"><span>ДЫМ 0,70</span></div>
+          <div class="det below" style="left:35.8%;top:45.8%;width:1.6%;height:3.0%"><span>ОГОНЬ 0,74</span></div>
+          <figcaption><span class="dot" aria-hidden="true"></span>КАМ-03 Склад, проход</figcaption>
+          <span class="meter">проверка: 4 из 6 с</span>
+        </figure>
+        <figure class="wt"><img src="assets/img/cam-stellazhi.jpg" alt="" width="640" height="360" loading="lazy"><figcaption><span class="dot" aria-hidden="true"></span>КАМ-04 Стеллажи</figcaption></figure>
+        <figure class="wt"><img src="assets/img/cam-zal-3.jpg" alt="" width="640" height="360" loading="lazy"><figcaption><span class="dot" aria-hidden="true"></span>КАМ-05 Штабель</figcaption></figure>
+        <figure class="wt"><div class="nosig">НЕТ СИГНАЛА<br>с 02:14</div><figcaption>КАМ-06 Ворота</figcaption></figure>
+      </div>
+      <div class="wall-card" aria-live="polite">
+        <img src="assets/img/cam-sklad-960.jpg" alt="" width="960" height="540" loading="lazy">
+        <div>
+          <b>Огонь и дым: КАМ-03 Склад, проход</b>
+          <p>02:31:07, уверенность 0,74. Клип: 5 с до и 5 с после. MAX и почта отправлены.</p>
+          <div class="acts"><span>Пожар</span><span>Ложная</span></div>
+        </div>
+      </div>
+      <div class="wall-bar"><b>Склад «Северный»</b><span>камер: 6, на связи 5</span><span>анализ на процессоре</span><span>ЦП 22 %</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap pair">
+    <div>
+      <h2>Где камера не поможет</h2>
+      <p class="muted">Говорим сразу, чтобы не было сюрпризов.</p>
+    </div>
+    <div class="text">
+      <p><b>Темнота.</b> Ночью камера видит не дальше своей ИК-подсветки, обычно 20–40 метров. Серый дым на сером фоне модель замечает позже, чем огонь.</p>
+      <p><b>Улица.</b> Прометей рассчитан на помещения. На улице мы его почти не проверяли.</p>
+      <p><b>Вместо сигнализации.</b> Прометей не сертифицированный извещатель. Это ранний сигнал со снимком там, где камеры уже есть, а пожарная сигнализация остаётся.</p>
+      <p><a href="ispytaniya.html">Сколько раз модель ошибалась на испытаниях</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band concrete">
+  <div class="wrap pair">
+    <div>
+      <h2>Что нужно с вашей стороны</h2>
+    </div>
+    <div class="text">
+      <p>Камеры с RTSP или ONVIF — это почти любые IP-камеры и регистраторы. Компьютер с Windows или Linux в той же сети: видеокарта не обязательна, обычный Core i5 тянет 12–20 камер.</p>
+      <p>Установка занимает около 20 минут, интернет для неё не нужен.</p>
+      <p><a href="oborudovanie.html">Посчитать компьютер под ваши камеры</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark cta">
+  <div class="wrap">
+    <h2>Проверьте на своих камерах</h2>
+    <p class="lead">30 дней на 2 камерах, бесплатно. Поможем поставить.</p>
+    <div class="actions"><a class="btn btn-signal" href="kontakty.html#demo">Запросить демо</a><a class="btn btn-quiet" href="ceny.html">Сколько стоит</a></div>
+  </div>
+</section>
+
+<script src="assets/js/film.js" defer></script>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="fbrand"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Прометей</span></div>
+    <ul class="flinks"><li><a href="kak-rabotaet.html">Как работает</a></li><li><a href="oborudovanie.html">Камеры и сервер</a></li><li><a href="ispytaniya.html">Испытания</a></li><li><a href="ceny.html">Цены</a></li><li><a href="partneram.html">Партнёрам</a></li><li><a href="kontakty.html">Контакты</a></li><li><a href="pravila.html">Правила и данные</a></li><li><a href="https://prometeynn.ru/">Вход для партнёров</a></li></ul>
+    <div class="fnote">
+      <p>Прометей дополняет, но не заменяет сертифицированную пожарную сигнализацию.</p>
+      <p>Модель обучена на открытых наборах D-Fire (CC0), FASDD (CC BY 4.0, Wang M. et al.),
+      Indoor Fire Smoke (CC BY 4.0, Arya Krisna Putra), видео NIST (общественное достояние) и наших съёмках.
+      Шрифты Golos Text и JetBrains Mono — SIL OFL 1.1, 3D-сцена — ассеты Poly Haven (CC0).</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

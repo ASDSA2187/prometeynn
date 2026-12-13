@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#C2410C"/><stop offset="0.55" stop-color="#E8622C"/><stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="ln" cx="0.42" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#3A4350"/><stop offset="1" stop-color="#12161C"/>
+    </radialGradient>
+  </defs>
+  <!-- пламя -->
+  <path d="M128 18 C 150 58, 196 84, 200 146 C 204 202, 170 238, 128 238 C 86 238, 52 202, 56 150 C 59 112, 82 92, 92 66 C 100 88, 108 98, 118 104 C 112 72, 116 44, 128 18 Z" fill="url(#fl)"/>
+  <!-- объектив -->
+  <circle cx="128" cy="166" r="46" fill="#F6F4EF"/>
+  <circle cx="128" cy="166" r="36" fill="url(#ln)"/>
+  <circle cx="128" cy="166" r="15" fill="#E8622C"/>
+  <circle cx="116" cy="153" r="7" fill="#FFFFFF" opacity="0.85"/>
+</svg>

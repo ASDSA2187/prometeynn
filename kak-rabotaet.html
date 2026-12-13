@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как работает — Прометей</title>
+<meta name="description" content="Где стоит программа Прометей, что она делает с кадром, куда приходит тревога и что остаётся на объекте.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.ico">
+<link rel="preload" href="assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="Прометей — на главную">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34"><span>Прометей</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+    <nav id="menu" class="menu" aria-label="Основное меню">
+      <a href="kak-rabotaet.html" aria-current=page>Как работает</a><a href="oborudovanie.html">Камеры и сервер</a><a href="ispytaniya.html">Испытания</a><a href="ceny.html">Цены</a><a href="partneram.html">Партнёрам</a>
+      <a class="btn btn-quiet" href="https://prometeynn.ru/">Вход для партнёров</a>
+      <a class="btn btn-signal" href="kontakty.html#demo">Запросить демо</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="pagehead">
+  <div class="wrap">
+    <h1>Как работает Прометей</h1>
+    <p class="lead">Программа стоит на компьютере в сети ваших камер. Она не записывает видео: смотрит кадры в памяти и сохраняет только то, что связано с тревогой.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap text">
+    <h2>От кадра до тревоги</h2>
+    <ol>
+      <li>Камера отдаёт поток по локальной сети, как регистратору.</li>
+      <li>Быстрый фильтр отбрасывает кадры, где ничего не меняется, — так сервер не тратит силы на пустой склад.</li>
+      <li>Нейросеть смотрит остальные кадры, 2–5 раз в секунду, и ищет дым и открытый огонь.</li>
+      <li>Находка должна продержаться: дым 6 секунд и не растаять, огонь 2 секунды. Пороги можно менять.</li>
+      <li>Тревога: звук и карточка со снимком на посту охраны, сообщение в MAX и на почту, клип 5 секунд до и 5 после.</li>
+    </ol>
+    <p>Окна, вытяжки, сварочные посты можно обвести на кадре — там программа тревогу не поднимет. Каждую тревогу охранник отмечает как пожар или ложную, и всё это остаётся в журнале.</p>
+
+    <h2>Что остаётся у вас</h2>
+    <p>Снимки, клипы, журнал, адреса и пароли камер, учётные записи охраны — всё хранится на вашем сервере. Облачной версии нет. Наружу уходят только оповещения, если вы их включите: снимок тревоги — на почту, снимок и короткий клип — в MAX или Telegram. Для страховой или разбора инцидента администратор собирает пакет: снимок, клип и протокол с контрольными суммами.</p>
+
+    <h2>Без интернета</h2>
+    <p>Обнаружение, звук на посту, журнал и почта через ваш почтовый сервер работают в закрытой сети. Интернет нужен только для MAX, Telegram, внешней почты и автоматической доставки ключей; без него ключи приходят файлом.</p>
+
+    <h2>Установка</h2>
+    <p>Для Windows 10/11 и Windows Server — обычный установщик, отдельно для компьютера без видеокарты и с NVIDIA. Для пустого сервера — загрузочная флешка, которая сама ставит Ubuntu и программу. Всё нужное уже внутри, интернет для установки не нужен. В конце установщик замеряет компьютер и пишет, сколько камер он потянет.</p>
+
+    <h2>Прометей Центр</h2>
+    <p>Это наш кабинет для учёта объектов и ключей. Если вы подключаете к нему сервер, туда уходит только текст: что камеры на связи, сколько осталось ключам, когда и какая была тревога. Видео и снимков в Центре нет. Сервер сам обращается к Центру по HTTPS, входящие порты открывать не нужно. На тревогу Центр не влияет: она приходит на пост даже без связи с ним.</p>
+
+    <h2>Вопросы, которые задают чаще всего</h2>
+    <details><summary>Можно поставить на компьютер с видеорегистратором?</summary><div><p>Можно, если хватит процессора. Надёжнее отдельный компьютер, чтобы запись и анализ не мешали друг другу.</p></div></details>
+    <details><summary>Что будет, если пропадёт свет?</summary><div><p>Программа работает как служба и запускается сама после включения. Поставьте ИБП на сервер и коммутатор и включите в BIOS запуск после отключения питания.</p></div></details>
+    <details><summary>Программа обновляется сама?</summary><div><p>Нет. Новую версию ставят поверх старой, камеры, пользователи, ключи и журнал сохраняются.</p></div></details>
+    <details><summary>Можно ли подключить сирену или пульт?</summary><div><p>Да, тревога уходит по вебхуку на IP-реле, табло или в систему видеонаблюдения в сети объекта.</p></div></details>
+
+    <div class="actions"><a class="btn btn-signal" href="kontakty.html#demo">Запросить демо</a><a class="btn btn-quiet" href="oborudovanie.html">Камеры и сервер</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="fbrand"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Прометей</span></div>
+    <ul class="flinks"><li><a href="kak-rabotaet.html">Как работает</a></li><li><a href="oborudovanie.html">Камеры и сервер</a></li><li><a href="ispytaniya.html">Испытания</a></li><li><a href="ceny.html">Цены</a></li><li><a href="partneram.html">Партнёрам</a></li><li><a href="kontakty.html">Контакты</a></li><li><a href="pravila.html">Правила и данные</a></li><li><a href="https://prometeynn.ru/">Вход для партнёров</a></li></ul>
+    <div class="fnote">
+      <p>Прометей дополняет, но не заменяет сертифицированную пожарную сигнализацию.</p>
+      <p>Модель обучена на открытых наборах D-Fire (CC0), FASDD (CC BY 4.0, Wang M. et al.),
+      Indoor Fire Smoke (CC BY 4.0, Arya Krisna Putra), видео NIST (общественное достояние) и наших съёмках.
+      Шрифты Golos Text и JetBrains Mono — SIL OFL 1.1, 3D-сцена — ассеты Poly Haven (CC0).</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
