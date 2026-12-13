@@ -8,20 +8,20 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/favicon.ico">
 <link rel="preload" href="assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=ce2643d8">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
-<header class="top">
+<header class="top on-film">
   <div class="top-in">
     <a class="brand" href="index.html" aria-label="Прометей — на главную">
-      <img src="assets/img/logo.svg" alt="" width="34" height="34"><span>Прометей</span>
+      <img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Прометей</span>
     </a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
     <nav id="menu" class="menu" aria-label="Основное меню">
       <a href="kak-rabotaet.html">Как работает</a><a href="oborudovanie.html">Камеры и сервер</a><a href="ispytaniya.html">Испытания</a><a href="ceny.html">Цены</a><a href="partneram.html">Партнёрам</a>
-      <a class="btn btn-quiet" href="https://prometeynn.ru/">Вход для партнёров</a>
-      <a class="btn btn-signal" href="kontakty.html#demo">Запросить демо</a>
+      <a class="login" href="https://prometeynn.ru/">Вход для партнёров</a>
+      <a class="btn btn-nav" href="kontakty.html#demo">Запросить демо</a>
     </nav>
   </div>
 </header>
@@ -40,7 +40,7 @@
     <div class="film-copy on" data-from="0" data-to="0.15">
       <div class="wrap">
         <h1>Камеры склада сами замечают дым и огонь</h1>
-        <p class="lead">Прометей — программа для вашего сервера. Она смотрит в камеры, которые у вас уже висят, и через несколько секунд поднимает тревогу на посту охраны. Облака нет: снимок и клип тревоги уходят только тем, кому вы сами настроите оповещения.</p>
+        <p class="lead">Прометей ставится на ваш сервер, смотрит в камеры, которые уже висят, и за несколько секунд поднимает тревогу на посту охраны.</p>
         <div class="actions">
           <a class="btn btn-signal" href="kontakty.html#demo">Попробовать 30 дней</a>
           <a class="btn btn-quiet" href="kak-rabotaet.html">Как это работает</a>
@@ -66,14 +66,14 @@
         <p class="small muted">Видео создано нейросетью. Рамку FIRE и число на ней поставила модель Прометея v9 на увеличенном участке кадра, рамка SMOKE нарисована для наглядности.</p>
       </div>
     </div>
-    <span class="film-hint">Прокрутите вниз</span>
+    <p class="film-hint"><span class="wrap">Прокрутите, чтобы увидеть, как это происходит</span></p>
   </div>
 </section>
 
 <section class="post" aria-label="Как тревога выглядит на посту охраны">
   <div class="wrap post-in">
     <div>
-      <h2>То же самое на посту охраны</h2>
+      <h2>Что в это время видит охрана</h2>
       <div class="step" data-step="1">
         <h3>Всё спокойно</h3>
         <p>Шесть камер на экране, ничего не происходит. Прометей смотрит в каждую два раза в секунду и пропускает кадры, где ничего не меняется. Шестая камера не отвечает — об этом охрана тоже узнает.</p>
@@ -123,30 +123,30 @@
 </section>
 
 <section class="band">
-  <div class="wrap pair">
+  <div class="wrap pair rowed">
     <div>
       <h2>Где камера не поможет</h2>
-      <p class="muted">Говорим сразу, чтобы не было сюрпризов.</p>
     </div>
-    <div class="text">
-      <p><b>Темнота.</b> Ночью камера видит не дальше своей ИК-подсветки, обычно 20–40 метров. Серый дым на сером фоне модель замечает позже, чем огонь.</p>
-      <p><b>Улица.</b> Прометей рассчитан на помещения. На улице мы его почти не проверяли.</p>
-      <p><b>Вместо сигнализации.</b> Прометей не сертифицированный извещатель. Это ранний сигнал со снимком там, где камеры уже есть, а пожарная сигнализация остаётся.</p>
-      <p><a href="ispytaniya.html">Сколько раз модель ошибалась на испытаниях</a></p>
-    </div>
+    <div><dl class="rows">
+      <div><dt>Темнота</dt><dd>Ночью камера видит не дальше своей ИК-подсветки, обычно 20–40 метров. Серый дым на сером фоне модель замечает позже, чем огонь.</dd></div>
+      <div><dt>Улица</dt><dd>Прометей рассчитан на помещения. На улице мы его почти не проверяли.</dd></div>
+      <div><dt>Вместо сигнализации</dt><dd>Прометей не сертифицированный извещатель. Это ранний сигнал со снимком там, где камеры уже есть, а пожарная сигнализация остаётся.</dd></div>
+    </dl>
+    <p><a href="ispytaniya.html">Сколько раз модель ошибалась на испытаниях</a></p></div>
   </div>
 </section>
 
 <section class="band concrete">
-  <div class="wrap pair">
+  <div class="wrap pair rowed">
     <div>
       <h2>Что нужно с вашей стороны</h2>
     </div>
-    <div class="text">
-      <p>Камеры с RTSP или ONVIF — это почти любые IP-камеры и регистраторы. Компьютер с Windows или Linux в той же сети: видеокарта не обязательна, обычный Core i5 тянет 12–20 камер.</p>
-      <p>Установка занимает около 20 минут, интернет для неё не нужен.</p>
-      <p><a href="oborudovanie.html">Посчитать компьютер под ваши камеры</a></p>
-    </div>
+    <div><dl class="rows">
+      <div><dt>Камеры</dt><dd>С RTSP или ONVIF. Это почти любые IP-камеры и регистраторы.</dd></div>
+      <div><dt>Компьютер</dt><dd>С Windows или Linux, в той же сети. Видеокарта не обязательна: обычный Core i5 тянет 12–20 камер.</dd></div>
+      <div><dt>Время</dt><dd>Установка занимает около 20 минут, интернет для неё не нужен.</dd></div>
+    </dl>
+    <p><a href="oborudovanie.html">Посчитать компьютер под ваши камеры</a></p></div>
   </div>
 </section>
 
@@ -158,7 +158,7 @@
   </div>
 </section>
 
-<script src="assets/js/film.js" defer></script>
+<script src="assets/js/film.js?v=cacac9a1" defer></script>
 
 </main>
 <footer class="foot">
@@ -173,6 +173,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v=017343dd" defer></script>
 </body>
 </html>

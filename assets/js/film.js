@@ -114,7 +114,7 @@
     mon.style.height = `${H}px`;
     boxes(canvas.clientWidth, canvas.clientHeight);
     // размыта та часть картинки, которая сейчас под текстом: слева, на телефоне снизу
-    const cut = vw <= 900 ? (Y + H - vh * 0.48) / H * (1 - e) : (vw * 0.54 - X) / W - 0.12 * e;
+    const cut = vw <= 900 ? (Y + H - vh * 0.48) / H * (1 - e) : (vw * 0.47 - X) / W - 0.08 * e;
     mon.style.setProperty("--cut", `${(cut * 100).toFixed(1)}%`);
     stick.style.setProperty("--e", e.toFixed(4));
     stick.classList.toggle("landed", e > 0.995);
