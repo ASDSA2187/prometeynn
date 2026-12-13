@@ -282,9 +282,9 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
 }
 
 /* ---------- первый экран: склад отъезжает и становится монитором ---------- */
-.film { position: relative; margin-top: -68px; height: 440vh; background: #0D1218; color: #EEF2F5; }
+.film { position: relative; margin-top: -68px; height: 380vh; background: #0D1218; color: #EEF2F5; }
 .film-stick { --e: 0; position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.film-back { position: absolute; inset: -6%; background: #0D1218 url(../otezd/blur.webp) center / cover; filter: brightness(.34) saturate(.6);
+.film-back { position: absolute; inset: -6%; background: #0D1218 url(../otezd/soft.webp) center / cover; filter: brightness(.34) saturate(.6);
   transform: scale(calc(1.22 - .22 * var(--e))); }
 .film-mon { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #0A0E13;
   box-shadow: 0 0 0 calc(11px * var(--e)) #11161C, 0 0 0 calc(12px * var(--e)) #3A4655, 0 calc(40px * var(--e)) 80px rgba(0,0,0,calc(.7 * var(--e))); border-radius: calc(4px * var(--e)); }
@@ -304,9 +304,9 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
 .film-smoke span { background: #FFC24A; color: #1B2430; left: auto; right: 100%; bottom: auto; top: -2px; margin: 0 6px 0 0; }
 .film-fire span { left: 100%; bottom: auto; top: -2px; margin: 0 0 0 6px; }
 .landed .film-osd, .landed .film-fire, .landed .film-smoke { opacity: 1; }
-/* размытие под текстом, пока склад во весь экран: та же картинка, размытая заранее */
-.film-soft { position: absolute; inset: 0; opacity: calc(1 - 4 * var(--e)); background: linear-gradient(rgba(13,18,24,.55), rgba(13,18,24,.55)), url(../otezd/blur.webp) 62% 78% / cover;
-  -webkit-mask-image: linear-gradient(90deg, #000 47%, transparent 62%); mask-image: linear-gradient(90deg, #000 47%, transparent 62%); }
+/* размытие под текстом: та же картинка, размытая заранее; границу --cut двигает film.js */
+.film-soft { position: absolute; inset: 0; background: linear-gradient(rgba(13,18,24,.55), rgba(13,18,24,.55)), url(../otezd/soft.webp) 62% 78% / cover;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--cut, 54%) - 8%), transparent calc(var(--cut, 54%) + 8%)); mask-image: linear-gradient(90deg, #000 calc(var(--cut, 54%) - 8%), transparent calc(var(--cut, 54%) + 8%)); }
 .film-copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 12vh; opacity: 0; transform: translateY(16px);
   transition: opacity .45s, transform .45s; pointer-events: none; }
 .film-copy.on { opacity: 1; transform: none; pointer-events: auto; }
@@ -324,11 +324,13 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
 @media (min-width: 901px) {
   .film-copy:last-of-type { bottom: auto; top: 50%; transform: translateY(calc(-50% + 16px)); }
   .film-copy:last-of-type.on { transform: translateY(-50%); }
-  .film-copy:last-of-type .lead, .film-copy:last-of-type .small { max-width: 40vw; }
-  .film-copy:last-of-type h2 { max-width: 42vw; }
+  /* от левого края текста до монитора (он начинается на 52 % ширины) минус зазор */
+  .film-copy:nth-last-of-type(-n+2) h2, .film-copy:nth-last-of-type(-n+2) p { max-width: calc(52vw - max(24px, (100vw - var(--wrap)) / 2 + 24px) - 48px); }
+  /* предпоследний текст виден, пока монитор ещё едет и стоит левее */
+  .film-copy:nth-last-of-type(2) p { max-width: calc(42vw - max(24px, (100vw - var(--wrap)) / 2 + 24px) - 24px); }
 }
 @media (max-width: 900px) {
-  .film-soft { -webkit-mask-image: linear-gradient(0deg, #000 48%, transparent 64%); mask-image: linear-gradient(0deg, #000 48%, transparent 64%); }
+  .film-soft { -webkit-mask-image: linear-gradient(0deg, #000 calc(var(--cut, 52%) - 8%), transparent calc(var(--cut, 52%) + 8%)); mask-image: linear-gradient(0deg, #000 calc(var(--cut, 52%) - 8%), transparent calc(var(--cut, 52%) + 8%)); }
   .film-copy { bottom: 8vh; }
   .film-mon::before, .film-mon::after { display: none; }
 }

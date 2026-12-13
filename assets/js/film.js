@@ -14,7 +14,7 @@
   const N = Number(film.dataset.frames) || 1;
   const PATCH = [432, 0];
   const RATIO = canvas.width / canvas.height;
-  const FIRE_END = 0.84, MOVE_FROM = 0.46, MOVE_TO = 0.84; // доли прокрутки
+  const END = 0.84; // к этой доле прокрутки монитор на месте, а ролик дошёл до конца
   const frames = new Array(N);
   let base = null, cur = -1, want = 0;
 
@@ -56,7 +56,7 @@
   if (reduce) { film.classList.add("still"); return; } // без анимации: неподвижный склад и первый текст
 
   const clamp = (x) => Math.min(1, Math.max(0, x));
-  const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+  const ease = (x) => x + x * x - x * x * x; // трогается сразу с первым поворотом колеса, останавливается мягко
   const mix = (a, b, t) => a + (b - a) * t;
   let pos = scrollY, raf = 0;
 
@@ -75,14 +75,18 @@
     const vw = stick.clientWidth, vh = stick.clientHeight;
     const top = film.getBoundingClientRect().top + scrollY;
     const p = clamp((pos - top) / (film.offsetHeight - vh));
-    want = Math.round(clamp(p / FIRE_END) * (N - 1));
+    want = Math.round(Math.pow(clamp(p / END), 0.72) * (N - 1)); // в начале ролика дым слабый — проходим его быстрее
     draw();
-    const e = ease(clamp((p - MOVE_FROM) / (MOVE_TO - MOVE_FROM)));
+    const e = ease(clamp(p / END));
     const [x, y, w, h] = target(vw, vh);
-    mon.style.left = `${x * e}px`;
-    mon.style.top = `${y * e}px`;
-    mon.style.width = `${mix(vw, w, e)}px`;
-    mon.style.height = `${mix(vh, h, e)}px`;
+    const X = x * e, Y = y * e, W = mix(vw, w, e), H = mix(vh, h, e);
+    mon.style.left = `${X}px`;
+    mon.style.top = `${Y}px`;
+    mon.style.width = `${W}px`;
+    mon.style.height = `${H}px`;
+    // размыта та часть картинки, которая сейчас под текстом: слева, на телефоне снизу
+    const cut = vw <= 900 ? (Y + H - vh * 0.48) / H * (1 - e) : (vw * 0.54 - X) / W - 0.12 * e;
+    mon.style.setProperty("--cut", `${(cut * 100).toFixed(1)}%`);
     stick.style.setProperty("--e", e.toFixed(4));
     stick.classList.toggle("landed", e > 0.995);
     stick.classList.toggle("moving", p > 0.02);
