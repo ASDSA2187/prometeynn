@@ -109,7 +109,7 @@
     };
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) set(Number(e.target.dataset.step)); });
-    }, { rootMargin: "-45% 0px -45% 0px" });
+    }, { rootMargin: innerWidth <= 900 ? "-64% 0px -26% 0px" : "-45% 0px -45% 0px" }); // на телефоне верх экрана занят стеной камер
     steps.forEach((s) => io.observe(s));
     set(1);
   }

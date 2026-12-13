@@ -1,86 +1,102 @@
-// Первый экран: отрендеренные кадры наезда по проходу склада, листаются прокруткой.
-// <section class="film" data-frames="48" data-src="assets/film/f_{n}.jpg" data-det="assets/film/det.json">
-// Тексты .film-copy[data-from][data-to] появляются в своём отрезке прокрутки (0..1).
-// Рамки из det.json нарисовала модель Прометея v9 на этих самых кадрах.
+// Первый экран: склад во весь экран, коробка дымит и загорается, а картинка
+// отъезжает вправо и становится монитором видеонаблюдения. Всё листается прокруткой.
+// <section class="film" data-frames="48" data-base="…/fon.webp" data-src="…/o_{n}.webp">
+// Камера в ролике неподвижна, поэтому фон один (fon), а o_NN — прозрачные «заплатки»
+// с дымом и огнём, они кладутся в точку PATCH.
 (() => {
   const film = document.querySelector(".film");
   if (!film) return;
+  const stick = film.querySelector(".film-stick");
+  const mon = film.querySelector(".film-mon");
   const canvas = film.querySelector("canvas");
   const ctx = canvas.getContext("2d");
-  const N = Number(film.dataset.frames) || 1;
-  const src = (n) => film.dataset.src.replace("{n}", String(n).padStart(4, "0"));
   const copies = [...film.querySelectorAll(".film-copy")];
-  const alarm = film.querySelector(".film-alarm");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const N = Number(film.dataset.frames) || 1;
+  const PATCH = [432, 0];
+  const RATIO = canvas.width / canvas.height;
+  const FIRE_END = 0.84, MOVE_FROM = 0.46, MOVE_TO = 0.84; // доли прокрутки
   const frames = new Array(N);
-  let det = {}, cur = -1, want = 0, showDet = false;
-  const detFrom = Number(film.dataset.detFrom || 0);
+  let base = null, cur = -1, want = 0;
 
-  if (film.dataset.det) fetch(film.dataset.det).then((r) => r.json()).then((d) => { det = d; draw(cur, true); }).catch(() => {});
-
-  // первый кадр сразу, остальные — по порядку в фоне
-  const load = (i) => new Promise((ok) => {
+  const image = (src) => new Promise((ok) => {
     const im = new Image();
     im.decoding = "async";
-    im.onload = () => { frames[i] = im; if (i === want) draw(i, true); ok(); };
-    im.onerror = ok;
-    im.src = src(i + 1);
+    im.onload = () => ok(im);
+    im.onerror = () => ok(null);
+    im.src = src;
   });
-  load(0).then(async () => { if (!reduce) for (let i = 1; i < N; i++) await load(i); });
 
-  function size() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = canvas.clientWidth * dpr;
-    canvas.height = canvas.clientHeight * dpr;
-    draw(cur, true);
-  }
-
-  function draw(i, force) {
-    if (i < 0) i = 0;
-    let k = i;
+  function draw(force) {
+    if (!base) return;
+    let k = want;
     while (k > 0 && !frames[k]) k--; // пока кадр не загрузился — ближайший готовый
-    const im = frames[k];
-    if (!im || (k === cur && !force)) return;
+    if (k === cur && !force) return;
     cur = k;
-    const cw = canvas.width, ch = canvas.height;
-    const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-    const w = im.naturalWidth * s, h = im.naturalHeight * s, x = (cw - w) / 2, y = (ch - h) / 2;
-    ctx.drawImage(im, x, y, w, h);
-    // рамки модели для этого кадра: [класс, уверенность, x1, y1, x2, y2] в долях кадра
-    const boxes = showDet ? det[String(k + 1)] || [] : [];
-    const dpr = cw / canvas.clientWidth;
-    ctx.lineWidth = 2 * dpr;
-    ctx.font = `700 ${12 * dpr}px "JetBrains Mono", monospace`;
-    for (const [cls, conf, x1, y1, x2, y2] of boxes) {
-      const bx = x + x1 * w, by = y + y1 * h, bw = (x2 - x1) * w, bh = (y2 - y1) * h;
-      ctx.strokeStyle = "#FF3B30";
-      ctx.strokeRect(bx, by, bw, bh);
-      const label = `${cls === "fire" ? "ОГОНЬ" : "ДЫМ"} ${conf.toFixed(2).replace(".", ",")}`;
-      const tw = ctx.measureText(label).width + 12 * dpr;
-      // у верхнего края кадра подпись уходит под шапку сайта — тогда ставим её под рамку
-      const ly = by < 90 * dpr ? by + bh + 2 * dpr : by - 22 * dpr;
-      const lx = by < 90 * dpr ? bx + bw - tw + dpr : bx - dpr; // под рамкой — справа, чтобы не задеть заголовок
-      ctx.fillStyle = "#FF3B30";
-      ctx.fillRect(lx, ly, tw, 20 * dpr);
-      ctx.fillStyle = "#fff";
-      ctx.fillText(label, lx + 6 * dpr, ly + 15 * dpr);
+    ctx.drawImage(base, 0, 0);
+    if (frames[k]) ctx.drawImage(frames[k], PATCH[0], PATCH[1]);
+  }
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  image(film.dataset.base).then(async (im) => {
+    base = im;
+    draw(true);
+    if (reduce) return;
+    // сначала каждый четвёртый кадр, потом промежуточные
+    const order = [];
+    for (const step of [4, 2, 1]) for (let i = 0; i < N; i += step) if (!order.includes(i)) order.push(i);
+    const next = async () => {
+      while (order.length) {
+        const i = order.shift();
+        frames[i] = await image(film.dataset.src.replace("{n}", String(i + 1).padStart(2, "0")));
+        draw(i === want);
+      }
+    };
+    await Promise.all([next(), next(), next(), next()]);
+  });
+  if (reduce) { film.classList.add("still"); return; } // без анимации: неподвижный склад и первый текст
+
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+  const mix = (a, b, t) => a + (b - a) * t;
+  let pos = scrollY, raf = 0;
+
+  // где монитор стоит в конце: справа, на телефоне сверху
+  function target(vw, vh) {
+    if (vw <= 900) {
+      const w = Math.min(vw - 48, (vh * 0.42) * RATIO);
+      return [(vw - w) / 2, 92, w, w / RATIO];
     }
+    const w = Math.min(vw * 0.42, (vh - 230) * RATIO);
+    const h = w / RATIO;
+    return [vw * 0.94 - w, 68 + (vh - 68 - h) / 2 - 14, w, h];
   }
 
-  function onScroll() {
-    const r = film.getBoundingClientRect();
-    const total = film.offsetHeight - window.innerHeight;
-    const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-    want = Math.round(p * (N - 1));
-    const sd = p >= detFrom, changed = sd !== showDet;
-    showDet = sd;
-    draw(want, changed);
+  function apply() {
+    const vw = stick.clientWidth, vh = stick.clientHeight;
+    const top = film.getBoundingClientRect().top + scrollY;
+    const p = clamp((pos - top) / (film.offsetHeight - vh));
+    want = Math.round(clamp(p / FIRE_END) * (N - 1));
+    draw();
+    const e = ease(clamp((p - MOVE_FROM) / (MOVE_TO - MOVE_FROM)));
+    const [x, y, w, h] = target(vw, vh);
+    mon.style.left = `${x * e}px`;
+    mon.style.top = `${y * e}px`;
+    mon.style.width = `${mix(vw, w, e)}px`;
+    mon.style.height = `${mix(vh, h, e)}px`;
+    stick.style.setProperty("--e", e.toFixed(4));
+    stick.classList.toggle("landed", e > 0.995);
+    stick.classList.toggle("moving", p > 0.02);
     for (const c of copies) c.classList.toggle("on", p >= Number(c.dataset.from) && p < Number(c.dataset.to));
-    if (alarm) alarm.classList.toggle("on", p >= Number(alarm.dataset.from));
   }
 
-  new ResizeObserver(size).observe(canvas);
-  if (reduce) { film.classList.add("still"); copies.forEach((c, i) => c.classList.toggle("on", i === 0)); return; }
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  // колесо мыши крутит рывками: положение догоняет прокрутку плавно
+  function tick() {
+    const d = scrollY - pos;
+    pos = Math.abs(d) < 0.5 || Math.abs(d) > innerHeight * 3 ? scrollY : pos + d * 0.18;
+    apply();
+    raf = pos === scrollY ? 0 : requestAnimationFrame(tick);
+  }
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener("resize", () => { pos = scrollY; apply(); });
+  apply();
 })();

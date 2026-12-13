@@ -281,35 +281,56 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
   .top, .foot, .actions { display: none; }
 }
 
-/* ---------- первый экран: плёнка с рендером склада ---------- */
-.film { position: relative; height: 340vh; background: #0D1218; color: #EEF2F5; }
-.film-stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.film canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.film-stick::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(13,18,24,.82) 0%, rgba(13,18,24,.35) 38%, rgba(13,18,24,0) 60%),
-              linear-gradient(0deg, rgba(13,18,24,.7) 0%, rgba(13,18,24,0) 35%); }
-.film-copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 9vh; opacity: 0; transform: translateY(16px);
-  transition: opacity .6s, transform .6s; pointer-events: none; }
+/* ---------- первый экран: склад отъезжает и становится монитором ---------- */
+.film { position: relative; margin-top: -68px; height: 440vh; background: #0D1218; color: #EEF2F5; }
+.film-stick { --e: 0; position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.film-back { position: absolute; inset: -6%; background: #0D1218 url(../otezd/blur.webp) center / cover; filter: brightness(.34) saturate(.6);
+  transform: scale(calc(1.22 - .22 * var(--e))); }
+.film-mon { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #0A0E13;
+  box-shadow: 0 0 0 calc(11px * var(--e)) #11161C, 0 0 0 calc(12px * var(--e)) #3A4655, 0 calc(40px * var(--e)) 80px rgba(0,0,0,calc(.7 * var(--e))); border-radius: calc(4px * var(--e)); }
+.film-mon canvas { width: 100%; height: 100%; object-fit: cover; object-position: 62% 78%; display: block; }
+/* подставка монитора */
+.film-mon::before, .film-mon::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity .35s; }
+.film-mon::before { top: calc(100% + 12px); width: 16%; height: 30px; background: linear-gradient(#0B0F14, #1D2630); }
+.film-mon::after { top: calc(100% + 42px); width: 36%; height: 7px; border-radius: 5px 5px 2px 2px; background: #2A3542; }
+.landed .film-mon::before, .landed .film-mon::after { opacity: 1; }
+.film-osd { position: absolute; left: 0; right: 0; top: 0; padding: 10px 14px 22px; background: linear-gradient(rgba(0,0,0,.7), transparent); display: flex; align-items: center; gap: 8px; opacity: 0; transition: opacity .35s;
+  font: 700 14px/1 var(--mono); color: #fff; text-shadow: 0 1px 3px #000; }
+.film-osd i { width: 12px; height: 12px; border-radius: 50%; background: #FF2D20; animation: rec 1.1s steps(1) infinite; }
+.film-osd span { margin-left: auto; }
+@keyframes rec { 50% { opacity: 0; } }
+.film-fire, .film-smoke { opacity: 0; transition: opacity .3s .35s; }
+.film-smoke { border-color: #FFC24A; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.film-smoke span { background: #FFC24A; color: #1B2430; left: auto; right: 100%; bottom: auto; top: -2px; margin: 0 6px 0 0; }
+.film-fire span { left: 100%; bottom: auto; top: -2px; margin: 0 0 0 6px; }
+.landed .film-osd, .landed .film-fire, .landed .film-smoke { opacity: 1; }
+/* размытие под текстом, пока склад во весь экран: та же картинка, размытая заранее */
+.film-soft { position: absolute; inset: 0; opacity: calc(1 - 4 * var(--e)); background: linear-gradient(rgba(13,18,24,.55), rgba(13,18,24,.55)), url(../otezd/blur.webp) 62% 78% / cover;
+  -webkit-mask-image: linear-gradient(90deg, #000 47%, transparent 62%); mask-image: linear-gradient(90deg, #000 47%, transparent 62%); }
+.film-copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 12vh; opacity: 0; transform: translateY(16px);
+  transition: opacity .45s, transform .45s; pointer-events: none; }
 .film-copy.on { opacity: 1; transform: none; pointer-events: auto; }
-.film-copy h1, .film-copy h2 { color: #fff; max-width: 12.5em; }
+.film-copy h1, .film-copy h2 { color: #fff; max-width: 11.5em; }
 .film-copy h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 750; letter-spacing: -0.02em; }
-.film-copy .lead { color: #C9D3DC; max-width: 29em; }
+.film-copy .lead { color: #D5DDE5; max-width: 27em; }
+.film-copy .small { color: #9FB0BF; max-width: 30em; }
 .film .btn-quiet { border-color: #EEF2F5; color: #EEF2F5; }
 .film .btn-quiet:hover { background: #EEF2F5; color: var(--graphite); }
-.film-osd { position: absolute; z-index: 2; top: 88px; right: 24px; display: flex; gap: 8px; align-items: center;
-  font: 600 13px/1 var(--mono); color: #fff; text-shadow: 0 1px 3px #000; }
-.film-alarm { position: absolute; z-index: 3; right: 24px; bottom: 9vh; width: min(360px, calc(100% - 48px));
-  background: rgba(26,20,22,.94); border: 1px solid #5A2A28; border-left: 4px solid var(--signal); border-radius: 10px;
-  padding: 14px 16px; opacity: 0; transform: translateX(24px); transition: opacity .5s, transform .5s; }
-.film-alarm.on { opacity: 1; transform: none; }
-.film-alarm b { display: block; color: #FF8F87; margin-bottom: 4px; }
-.film-alarm p { margin: 0; font-size: 15px; color: #C9D3DC; }
-.film-hint { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 14px; color: #8E9DAB; }
+.film-hint { position: absolute; z-index: 2; left: 50%; bottom: 20px; transform: translateX(-50%); font-size: 14px; color: #fff; text-shadow: 0 1px 3px #000; transition: opacity .3s; }
+.moving .film-hint { opacity: 0; }
 .film.still { height: auto; }
-.film.still .film-stick { position: relative; height: 92vh; }
+.film.still .film-stick { position: relative; }
+.film.still .film-hint { display: none; }
+@media (min-width: 901px) {
+  .film-copy:last-of-type { bottom: auto; top: 50%; transform: translateY(calc(-50% + 16px)); }
+  .film-copy:last-of-type.on { transform: translateY(-50%); }
+  .film-copy:last-of-type .lead, .film-copy:last-of-type .small { max-width: 40vw; }
+  .film-copy:last-of-type h2 { max-width: 42vw; }
+}
 @media (max-width: 900px) {
-  .film-stick::after { background: linear-gradient(0deg, rgba(13,18,24,.92) 0%, rgba(13,18,24,.5) 55%, rgba(13,18,24,.1) 100%); }
-  .film-alarm { right: 16px; left: 16px; width: auto; top: 70px; bottom: auto; }
+  .film-soft { -webkit-mask-image: linear-gradient(0deg, #000 48%, transparent 64%); mask-image: linear-gradient(0deg, #000 48%, transparent 64%); }
+  .film-copy { bottom: 8vh; }
+  .film-mon::before, .film-mon::after { display: none; }
 }
 
 /* ---------- пульт охраны: стена камер по шагам ---------- */
@@ -326,10 +347,14 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
 .wt img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75) brightness(.85); }
 .wt figcaption { position: absolute; left: 6px; top: 6px; display: flex; gap: 6px; align-items: center;
   font: 600 11px/1 var(--mono); color: #fff; text-shadow: 0 1px 2px #000; }
+.wt.hot img { position: absolute; inset: 0; filter: saturate(.85) brightness(.92); }
+.wt.hot .f2, .wt.hot .f3 { opacity: 0; transition: opacity .8s; }
+.s2 .wt.hot .f2, .s3 .wt.hot .f3 { opacity: 1; }
+/* третья камера крупно, остальные пять вокруг */
+.wt.hot { grid-column: 2 / 4; grid-row: 1 / 3; }
 .wt .dot { width: 7px; height: 7px; }
 .wt .det { opacity: 0; transition: opacity .3s; border-width: 1.5px; }
 .wt .det span { font-size: 10px; padding: 3px 4px; }
-.wt .det.side span { bottom: auto; top: -1.5px; left: 100%; margin: 0 0 0 4px; }
 .wt .nosig { position: absolute; inset: 0; display: grid; place-items: center; font: 600 12px/1.4 var(--mono); color: #6F7F8E; text-align: center;
   background: repeating-linear-gradient(45deg, #121A23 0 8px, #151E28 8px 16px); }
 .wt .meter { position: absolute; right: 6px; bottom: 6px; font: 600 11px/1 var(--mono); color: #FFD27A; opacity: 0; transition: opacity .3s; text-shadow: 0 1px 2px #000; }

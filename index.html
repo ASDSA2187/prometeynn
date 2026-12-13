@@ -27,11 +27,17 @@
 </header>
 <main id="main">
 
-<section class="film" data-frames="24" data-src="assets/film/f_{n}.jpg" data-det="assets/film/det.json" data-det-from="0.68" aria-label="Ночной склад: в проходе загорается паллета, Прометей поднимает тревогу">
+<section class="film" data-frames="48" data-base="assets/otezd/fon.webp" data-src="assets/otezd/o_{n}.webp" aria-label="Склад: коробка задымилась и загорелась, картинка отъезжает и становится монитором видеонаблюдения, огонь обведён рамкой">
   <div class="film-stick">
-    <canvas role="img" aria-label="Рендер ночного склада: проход между стеллажами, у паллеты начинается пожар, дым поднимается к потолку"></canvas>
-    <div class="film-osd"><span class="dot" aria-hidden="true"></span>КАМ-03</div>
-    <div class="film-copy on" data-from="0" data-to="0.34">
+    <div class="film-back" aria-hidden="true"></div>
+    <div class="film-mon">
+      <canvas width="1088" height="800" role="img" aria-label="Вид с камеры под потолком склада: у паллеты дымит и загорается коробка"></canvas>
+      <div class="film-osd" aria-hidden="true"><i></i>REC<span>КАМ-03</span></div>
+      <div class="det film-smoke" style="left:45%;top:6%;width:23.5%;height:54%" aria-hidden="true"><span>SMOKE</span></div>
+      <div class="det film-fire" style="left:56.6%;top:67.6%;width:3.3%;height:6.4%" aria-hidden="true"><span>FIRE 0,68</span></div>
+    </div>
+    <div class="film-soft" aria-hidden="true"></div>
+    <div class="film-copy on" data-from="0" data-to="0.22">
       <div class="wrap">
         <h1>Камеры склада сами замечают дым и огонь</h1>
         <p class="lead">Прометей — программа для вашего сервера. Она смотрит в камеры, которые у вас уже висят, и через несколько секунд поднимает тревогу на посту охраны. Облака нет: снимок и клип тревоги уходят только тем, кому вы сами настроите оповещения.</p>
@@ -41,22 +47,18 @@
         </div>
       </div>
     </div>
-    <div class="film-copy" data-from="0.34" data-to="0.68">
+    <div class="film-copy" data-from="0.22" data-to="0.5">
       <div class="wrap">
-        <h2>Третий час ночи. В проходе тлеет паллета</h2>
-        <p class="lead">Дым поднимается к потолку двенадцатиметрового склада. До извещателя он дойдёт не скоро, а охранник смотрит в другую камеру.</p>
+        <h2>На паллете задымилась коробка</h2>
+        <p class="lead">Дым пока слабый. До извещателя под крышей он дойдёт не скоро, а рядом никого нет.</p>
       </div>
     </div>
-    <div class="film-copy" data-from="0.68" data-to="1.01">
+    <div class="film-copy" data-from="0.82" data-to="1.01">
       <div class="wrap">
-        <h2>Прометей уже видит</h2>
-        <p class="lead">Нейросеть нашла дым на кадре третьей камеры, проверила, что он держится и не тает, и подняла тревогу.</p>
+        <h2>Прометей уже видит огонь</h2>
+        <p class="lead">Нейросеть находит огонь на кадре, за пару секунд убеждается, что он держится, и поднимает тревогу на посту охраны.</p>
+        <p class="small muted">Видео создано нейросетью. Рамку FIRE и число поставила модель Прометея v9, рамка SMOKE нарисована для наглядности.</p>
       </div>
-    </div>
-    <div class="film-alarm" data-from="0.8" aria-hidden="true">
-      <b>Тревога: КАМ-03, проход 4</b>
-      <p>Дым на третьей камере. Звук на посту, сообщение в MAX и на почту.</p>
-      <p class="small muted" style="margin-top:8px">Склад — 3D-рендер, рамки нарисовала модель Прометея v9 на этих кадрах.</p>
     </div>
     <span class="film-hint">Прокрутите вниз</span>
   </div>
@@ -65,7 +67,7 @@
 <section class="post" aria-label="Как тревога выглядит на посту охраны">
   <div class="wrap post-in">
     <div>
-      <h2>Ночь на складе, пост охраны</h2>
+      <h2>То же самое на посту охраны</h2>
       <div class="step" data-step="1">
         <h3>Всё спокойно</h3>
         <p>Шесть камер на экране, ничего не происходит. Прометей смотрит в каждую два раза в секунду и пропускает кадры, где ничего не меняется. Шестая камера не отвечает — об этом охрана тоже узнает.</p>
@@ -75,8 +77,9 @@
         <p>На третьей камере появилось движение и серое пятно у паллет. Кадр уходит нейросети.</p>
       </div>
       <div class="step" data-step="3">
-        <h3>Нейросеть нашла огонь и дым</h3>
+        <h3>Нейросеть нашла огонь</h3>
         <p>Тревоги ещё нет. Дым должен продержаться 6 секунд и не растаять, огонь — 2 секунды. Так отсеиваются пар, пыль и блики фар.</p>
+        <p class="small">Видео склада на третьей камере создано нейросетью. Рамку и число на нём поставила модель Прометея v9.</p>
       </div>
       <div class="step" data-step="4">
         <h3>Тревога</h3>
@@ -89,21 +92,22 @@
         <figure class="wt"><img src="assets/img/cam-zal-1.jpg" alt="" width="640" height="360" loading="lazy"><figcaption><span class="dot" aria-hidden="true"></span>КАМ-01 Зал</figcaption></figure>
         <figure class="wt"><img src="assets/img/cam-zal-2.jpg" alt="" width="640" height="360" loading="lazy"><figcaption><span class="dot" aria-hidden="true"></span>КАМ-02 Приямок</figcaption></figure>
         <figure class="wt hot">
-          <img src="assets/img/cam-sklad-960.jpg" alt="Камера склада: у паллет горит коробка, над ней дым" width="960" height="540" loading="lazy">
-          <div class="det side" style="left:34.1%;top:17.6%;width:9.9%;height:28.3%"><span>ДЫМ 0,70</span></div>
-          <div class="det below" style="left:35.8%;top:45.8%;width:1.6%;height:3.0%"><span>ОГОНЬ 0,74</span></div>
+          <img src="assets/img/cam-03-1.webp" alt="Камера склада: стеллажи и зона приёмки, всё спокойно" width="1088" height="612">
+          <img class="f2" src="assets/img/cam-03-2.webp" alt="" width="1088" height="612" loading="lazy">
+          <img class="f3" src="assets/img/cam-03-3.webp" alt="Та же камера: у входа в проход горит паллета, над ней дым" width="1088" height="612" loading="lazy">
+          <div class="det" style="left:56.6%;top:67.6%;width:3.3%;height:7.9%"><span>ОГОНЬ 0,72</span></div>
           <figcaption><span class="dot" aria-hidden="true"></span>КАМ-03 Склад, проход</figcaption>
-          <span class="meter">проверка: 4 из 6 с</span>
+          <span class="meter">проверка: 1 из 2 с</span>
         </figure>
         <figure class="wt"><img src="assets/img/cam-stellazhi.jpg" alt="" width="640" height="360" loading="lazy"><figcaption><span class="dot" aria-hidden="true"></span>КАМ-04 Стеллажи</figcaption></figure>
         <figure class="wt"><img src="assets/img/cam-zal-3.jpg" alt="" width="640" height="360" loading="lazy"><figcaption><span class="dot" aria-hidden="true"></span>КАМ-05 Штабель</figcaption></figure>
-        <figure class="wt"><div class="nosig">НЕТ СИГНАЛА<br>с 02:14</div><figcaption>КАМ-06 Ворота</figcaption></figure>
+        <figure class="wt"><div class="nosig">НЕТ СИГНАЛА<br>с 14:14</div><figcaption>КАМ-06 Ворота</figcaption></figure>
       </div>
       <div class="wall-card" aria-live="polite">
-        <img src="assets/img/cam-sklad-960.jpg" alt="" width="960" height="540" loading="lazy">
+        <img src="assets/img/cam-03-3.webp" alt="" width="1088" height="612" loading="lazy">
         <div>
-          <b>Огонь и дым: КАМ-03 Склад, проход</b>
-          <p>02:31:07, уверенность 0,74. Клип: 5 с до и 5 с после. MAX и почта отправлены.</p>
+          <b>Огонь: КАМ-03 Склад, проход</b>
+          <p>14:31:07, уверенность 0,72. Клип: 5 с до и 5 с после. MAX и почта отправлены.</p>
           <div class="acts"><span>Пожар</span><span>Ложная</span></div>
         </div>
       </div>
