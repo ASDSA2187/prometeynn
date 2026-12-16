@@ -65,6 +65,26 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=017343dd" defer></script>
+<script>
+// Шапка: прозрачная над роликом, тёмная над тёмными разделами, светлая над светлыми.
+// Скрипт прямо в странице, чтобы не зависеть от сохранённой браузером копии site.js;
+// если он не сработал, шапка просто остаётся светлой и читаемой.
+(() => {
+  const top = document.querySelector(".top"), film = document.querySelector(".film");
+  if (!top || !film) return;
+  const darks = document.querySelectorAll(".post, .band.dark");
+  const tone = () => {
+    const y = top.offsetHeight / 2;
+    const under = (el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
+    top.classList.toggle("on-film", under(film));
+    top.classList.toggle("on-dark", [...darks].some(under));
+  };
+  addEventListener("scroll", tone, { passive: true });
+  addEventListener("resize", tone);
+  addEventListener("pageshow", tone);
+  tone();
+})();
+</script>
+<script src="assets/js/site.js?v=e9bd5d37" defer></script>
 </body>
 </html>

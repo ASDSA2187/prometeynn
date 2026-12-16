@@ -99,21 +99,6 @@
     calc.addEventListener("input", update);
     update();
   }
-  // шапка: прозрачная над роликом, тёмная над тёмными разделами, светлая над светлыми
-  const top = document.querySelector(".top");
-  const film = document.querySelector(".film");
-  if (top && film) {
-    const darks = document.querySelectorAll(".post, .band.dark");
-    const tone = () => {
-      const y = top.offsetHeight / 2;
-      const under = (el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; };
-      top.classList.toggle("on-film", under(film));
-      top.classList.toggle("on-dark", [...darks].some(under));
-    };
-    addEventListener("scroll", tone, { passive: true });
-    addEventListener("resize", tone);
-    tone();
-  }
   // пульт охраны: шаги в тексте переключают состояние стены камер
   const wall = document.querySelector(".post-wall");
   const steps = document.querySelectorAll(".step");
