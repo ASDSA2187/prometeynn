@@ -347,6 +347,7 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
   /* от левого края текста до монитора (он начинается на 52 % ширины) минус зазор */
   .film-copy:nth-last-of-type(-n+2) h2, .film-copy:nth-last-of-type(-n+2) p { max-width: calc(52vw - max(24px, (100vw - var(--wrap)) / 2 + 24px) - 48px); }
   /* предпоследний текст виден, пока монитор ещё едет и стоит левее */
+  .film-copy:nth-last-of-type(2) h2 { font-size: clamp(34px, calc((35vw - max(24px, (100vw - var(--wrap)) / 2 + 24px) - 16px) / 7.9), 3.6vw); }
   .film-copy:nth-last-of-type(2) p { max-width: max(230px, calc(31.5vw - max(24px, (100vw - var(--wrap)) / 2 + 24px) - 8px)); }
 }
 @media (max-width: 900px) {
