@@ -104,9 +104,9 @@
   const whenSeen = (v, on) => new IntersectionObserver(([e]) => on(e.isIntersecting), { threshold: 0.25 }).observe(v);
   const player = document.getElementById("player");
   if (player) {
-    const v = player.querySelector("video"), box = player.querySelector(".det"), btn = player.querySelector(".pl-btn");
+    const v = player.querySelector("video"), btn = player.querySelector(".pl-btn");
     const name = player.querySelector(".cam-name"), items = [...player.querySelectorAll("[data-v]")];
-    let now = "sklad", want = !calm, seen = false;
+    let now = "stellazhi", want = !calm, seen = false;
     const run = () => {
       if (want && seen) {
         const src = `assets/video/${now}.mp4`;
@@ -115,20 +115,17 @@
       } else v.pause();
     };
     const label = () => { btn.textContent = want ? "Пауза" : "Смотреть"; };
-    // на складе огонь виден с 4-й секунды ролика
-    const mark = () => { box.hidden = !(now === "sklad" && (v.currentTime >= 4 || !v.getAttribute("src"))); };
     items.forEach((b) => b.addEventListener("click", () => {
       now = b.dataset.v;
       items.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       name.textContent = b.dataset.cam;
       v.removeAttribute("src"); v.load();
       v.poster = `assets/video/${now}.webp`;
-      mark(); run();
+      run();
     }));
     btn.addEventListener("click", () => { want = !want; label(); run(); });
-    v.addEventListener("timeupdate", mark);
     whenSeen(player, (s) => { seen = s; run(); });
-    label(); mark();
+    label();
   }
   document.querySelectorAll("video[data-auto]").forEach((v) => {
     if (!calm) whenSeen(v, (s) => (s ? v.play().catch(() => {}) : v.pause()));
