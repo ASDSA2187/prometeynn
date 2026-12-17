@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/favicon.ico">
 <link rel="preload" href="assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=ce2643d8">
+<link rel="stylesheet" href="assets/css/site.css?v=053b862b">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -45,6 +45,7 @@
           <a class="btn btn-signal" href="kontakty.html#demo">Попробовать 30 дней</a>
           <a class="btn btn-quiet" href="kak-rabotaet.html">Как это работает</a>
         </div>
+        <ul class="trust"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.800 2.800L16 9.800"/></svg>Ваши камеры остаются</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.800 2.800L16 9.800"/></svg>Работает без интернета</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.800 2.800L16 9.800"/></svg>Без облака</li></ul>
       </div>
     </div>
     <div class="film-copy" data-from="0.16" data-to="0.38">
@@ -63,10 +64,25 @@
       <div class="wrap">
         <h2>Прометей уже видит огонь</h2>
         <p class="lead">Нейросеть находит огонь на кадре, за пару секунд убеждается, что он держится, и поднимает тревогу на посту охраны.</p>
-        <p class="small muted">Видео создано нейросетью. Рамку FIRE и число на ней поставила модель Прометея v9 на увеличенном участке кадра, рамка SMOKE нарисована для наглядности.</p>
       </div>
     </div>
     <p class="film-hint"><span class="wrap">Прокрутите, чтобы увидеть, как это происходит</span></p>
+  </div>
+</section>
+
+<section class="stats" aria-label="Коротко в цифрах">
+  <dl class="wrap">
+    <div><dt>20 минут</dt><dd>на установку программы</dd></div>
+    <div><dt>2–5 раз в секунду</dt><dd>проверяется каждая камера</dd></div>
+    <div><dt>12–20 камер</dt><dd>тянет обычный Core i5</dd></div>
+    <div><dt>30 дней</dt><dd>бесплатно на 2 камерах</dd></div>
+  </dl>
+</section>
+
+<section class="band mist">
+  <div class="wrap about">
+    <h2>Что такое Прометей</h2>
+    <p><b>Прометей — программа, которая круглосуточно ищет огонь и дым на ваших камерах видеонаблюдения.</b> В её основе искусственный интеллект: он анализирует живое видео и обычно замечает угрозу меньше чем за десять секунд после её появления в кадре.</p>
   </div>
 </section>
 
@@ -85,7 +101,6 @@
       <div class="step" data-step="3">
         <h3>Нейросеть нашла огонь</h3>
         <p>Тревоги ещё нет. Дым должен продержаться 6 секунд и не растаять, огонь — 2 секунды. Так отсеиваются пар, пыль и блики фар.</p>
-        <p class="small">Видео склада на третьей камере создано нейросетью. Рамку и число на нём поставила модель Прометея v9.</p>
       </div>
       <div class="step" data-step="4">
         <h3>Тревога</h3>
@@ -122,34 +137,103 @@
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap pair rowed">
-    <div>
-      <h2>Где камера не поможет</h2>
+<section class="band mist">
+  <div class="wrap">
+    <div class="sheet">
+      <div>
+        <h2>Как это работает</h2>
+        <ol class="how">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 15.5 5l2.5 8-12.5 3.5L3 8.5Z"/><path d="m17 8.5 3.5 2.5-2.5 2M8 16v4H3"/></svg><div><h3>Подключаем камеры</h3><p>Прометей ставится на компьютер в вашей сети и берёт поток с камер, которые уже висят. Нужны RTSP или ONVIF, это почти любые IP-камеры и регистраторы.</p></div></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><div><h3>Нейросеть смотрит видео</h3><p>Ищет дым и открытый огонь. Дым должен продержаться 6 секунд и не растаять, огонь — 2 секунды.</p></div></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><div><h3>Охрана получает тревогу</h3><p>На посту звук и карточка со снимком. Сообщение уходит на почту и в мессенджер MAX или Telegram.</p></div></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.9 3.1-6 7-6 1.5 0 2.800.3 4 .9"/><path d="m15 18.500 2 2 4-4"/></svg><div><h3>Решает человек</h3><p>Охранник смотрит клип и нажимает «Пожар» или «Ложная». Если за 3 минуты никто не ответил, сообщение придёт старшему смены.</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h2>Где применять</h2>
+        <p>Прометей помогает узнать о пожаре раньше. Он дополняет пожарную сигнализацию, но не заменяет её.</p>
+        <div class="fit yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.800 2.800L16 9.800"/></svg><div><h3>Подходит</h3><p>Помещения, где камеры видят нужную зону: склады, цеха, паркинги, места с высоким потолком.</p></div></div>
+        <div class="fit not"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><div><h3>Не подходит</h3><p>Темнота дальше ИК-подсветки, обычно это 20–40 метров. Густой пар, пыль, закрытый обзор. На улице мы его почти не проверяли.</p></div></div>
+        <p><a href="oborudovanie.html">Посчитать компьютер под ваши камеры</a></p>
+      </div>
     </div>
-    <div><dl class="rows">
-      <div><dt>Темнота</dt><dd>Ночью камера видит не дальше своей ИК-подсветки, обычно 20–40 метров. Серый дым на сером фоне модель замечает позже, чем огонь.</dd></div>
-      <div><dt>Улица</dt><dd>Прометей рассчитан на помещения. На улице мы его почти не проверяли.</dd></div>
-      <div><dt>Вместо сигнализации</dt><dd>Прометей не сертифицированный извещатель. Это ранний сигнал со снимком там, где камеры уже есть, а пожарная сигнализация остаётся.</dd></div>
-    </dl></div>
   </div>
 </section>
 
-<section class="band concrete">
-  <div class="wrap pair rowed">
-    <div>
-      <h2>Что нужно с вашей стороны</h2>
+<section class="band" id="objekty">
+  <div class="wrap">
+    <div class="mid-head">
+      <h2>Для каких объектов</h2>
+      <p class="lead">Для любых помещений, где уже есть камеры и есть чему гореть.</p>
     </div>
-    <div><dl class="rows">
-      <div><dt>Камеры</dt><dd>С RTSP или ONVIF. Это почти любые IP-камеры и регистраторы.</dd></div>
-      <div><dt>Компьютер</dt><dd>С Windows или Linux, в той же сети. Видеокарта не обязательна: обычный Core i5 тянет 12–20 камер.</dd></div>
-      <div><dt>Время</dt><dd>Установка занимает около 20 минут, интернет для неё не нужен.</dd></div>
+    <div class="player" id="player">
+      <div class="pl-list" role="group" aria-label="Выберите объект">
+        <button type="button" aria-pressed="true" data-v="sklad" data-cam="КАМ-03 Склад, проход"><b>Склады</b><span>Под высокой крышей дым доходит до извещателя не сразу. Камера видит его у самых паллет.</span></button>
+        <button type="button" aria-pressed="false" data-v="proizvodstvo" data-cam="КАМ-07 Столярный цех"><b>Производства</b><span>Станки, стружка, ветошь, электрика. Сварочный пост можно обвести на кадре, чтобы он не поднимал тревогу.</span></button>
+        <button type="button" aria-pressed="false" data-v="pererabotka" data-cam="КАМ-11 Участок прессования"><b>Вторичная переработка</b><span>Тюки и сырьё могут тлеть изнутри, когда рядом никого нет.</span></button>
+      </div>
+      <div class="pl-view">
+        <video muted loop playsinline preload="none" poster="assets/video/sklad.webp" aria-label="Вид с камеры на выбранном объекте"></video>
+        <div class="det" hidden><span>ОГОНЬ</span></div>
+        <span class="cam-name">КАМ-03 Склад, проход</span>
+        <button type="button" class="pl-btn">Пауза</button>
+      </div>
+    </div>
+    <dl class="places">
+      <div><dt>Строящиеся здания</dt><dd>Сварка и резка уже идут, а постоянной сигнализации ещё нет. Камеры нужны внутри здания.</dd></div>
+      <div><dt>Автосервисы</dt><dd>Проводка, масло, сварка, зарядка аккумуляторов.</dd></div>
+      <div><dt>Электрощитовые</dt><dd>Люди заходят редко. Камера с ИК-подсветкой заметит дым и без них.</dd></div>
     </dl>
-    <p><a href="oborudovanie.html">Посчитать компьютер под ваши камеры</a></p></div>
   </div>
 </section>
 
-<section class="band dark cta">
+<section class="band mist">
+  <div class="wrap">
+    <div class="mid-head">
+      <h2>Что умеет программа</h2>
+      <p class="lead">Всё, чтобы охрана быстро увидела угрозу и приняла решение.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><h3>Находит дым и огонь</h3><p>Нейросеть смотрит на видео круглые сутки и показывает рамкой, где именно горит.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 15.5 5l2.5 8-12.5 3.5L3 8.5Z"/><path d="m17 8.5 3.5 2.5-2.5 2M8 16v4H3"/></svg><h3>Ваши камеры и компьютер</h3><p>Подходят почти все IP-камеры, которые уже висят. Компьютер нужен с Windows или Linux, видеокарта не обязательна.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><h3>Сообщает сразу</h3><p>Звук на посту, почта, MAX, Telegram. Можно включить сирену или табло через IP-реле.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><h3>Сохраняет клип</h3><p>5 секунд до тревоги и 5 после. По клипу видно, с чего всё началось.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16"/><path d="m9 9 6 6M15 9l-6 6"/></svg><h3>Не тревожит зря</h3><p>Окна, вытяжки и сварочные посты обводят на кадре, там тревоги не будет.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9.500 11h6M9.500 15h6"/></svg><h3>Ведёт журнал</h3><p>Каждая тревога записана: когда, на какой камере и что решил охранник.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="mid-head">
+      <h2>Видео остаётся у вас</h2>
+      <p class="lead">Облака нет. Всё хранится на вашем сервере.</p>
+    </div>
+    <div class="cards left">
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.500"/><rect x="3" y="13" width="18" height="7" rx="1.500"/><path d="M7 7.500h.01M7 16.500h.01"/></svg><h3>Хранение</h3><p>Снимки, клипы, журнал, адреса и пароли камер лежат на компьютере у вас на объекте.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M8.500 15.500a5 5 0 0 1 5.500-1M5 12a10 10 0 0 1 4.500-2.600M14.500 9.600A10 10 0 0 1 19 12M2 8.500a15 15 0 0 1 4.500-2.800M11 5a15 15 0 0 1 11 3.500M12 19h.01"/></svg><h3>Без интернета</h3><p>Поиск огня, звук на посту и журнал работают в закрытой сети. Интернет нужен только для мессенджеров и внешней почты.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Доступ</h3><p>У нас нет доступа к вашему видео. Наружу уходят только оповещения, если вы их включите.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap">
+    <div class="mid-head"><h2>Частые вопросы</h2></div>
+    <div class="faq">
+      <div class="card"><h3>Прометей заменяет пожарную сигнализацию?</h3><p>Нет. Это ранний сигнал со снимком там, где уже есть камеры. Он не сертифицированный извещатель, и обязательная сигнализация остаётся.</p></div>
+      <div class="card"><h3>Какие камеры нужны?</h3><p>IP-камеры или регистратор с RTSP либо ONVIF. Подробнее на странице <a href="oborudovanie.html">«Камеры и сервер»</a>.</p></div>
+      <div class="card"><h3>Из-за чего бывают ложные тревоги?</h3><p>Пар, пыль, блики, сварка. Поэтому программа ждёт, пока дым или огонь продержится, а последнее слово остаётся за охранником.</p></div>
+      <div class="card"><h3>Найдёт ли он любой пожар?</h3><p>Мы этого не обещаем. Результат зависит от камер, их расположения и света. Проверьте на своих камерах, для этого есть бесплатные 30 дней.</p></div>
+      <div class="card"><h3>Что будет, если пропадёт свет?</h3><p>После включения программа запустится сама. Для сервера и коммутатора лучше поставить ИБП.</p></div>
+      <p class="more"><a href="kak-rabotaet.html#voprosy">Все вопросы</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark cta cta-film">
+  <video class="cta-bg" muted loop playsinline preload="none" data-auto poster="assets/video/zavod.webp" src="assets/video/zavod.mp4" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap">
     <h2>Проверьте на своих камерах</h2>
     <p class="lead">30 дней на 2 камерах, бесплатно. Поможем поставить.</p>
@@ -162,13 +246,17 @@
 </main>
 <footer class="foot">
   <div class="foot-in">
-    <div class="fbrand"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Прометей</span></div>
-    <ul class="flinks"><li><a href="kak-rabotaet.html">Как работает</a></li><li><a href="oborudovanie.html">Камеры и сервер</a></li><li><a href="ceny.html">Цены</a></li><li><a href="partneram.html">Партнёрам</a></li><li><a href="kontakty.html">Контакты</a></li><li><a href="pravila.html">Правила и данные</a></li><li><a href="https://prometeynn.ru/">Вход для партнёров</a></li></ul>
+    <div class="fcols">
+      <div class="fbrand"><p><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Прометей</span></p>
+      <a href="mailto:info@prometeynn.ru">info@prometeynn.ru</a></div>
+      <div><h2>Программа</h2><ul><li><a href="kak-rabotaet.html">Как работает</a></li><li><a href="oborudovanie.html">Камеры и сервер</a></li><li><a href="ceny.html">Цены</a></li></ul></div><div><h2>Партнёрам</h2><ul><li><a href="partneram.html">Дилерам и агентам</a></li><li><a href="https://prometeynn.ru/">Вход для партнёров</a></li></ul></div><div><h2>Компания</h2><ul><li><a href="kontakty.html">Контакты</a></li><li><a href="pravila.html">Правила и данные</a></li></ul></div>
+    </div>
     <div class="fnote">
       <p>Прометей дополняет, но не заменяет сертифицированную пожарную сигнализацию.</p>
       <p>Модель обучена на открытых наборах D-Fire (CC0), FASDD (CC BY 4.0, Wang M. et al.),
       Indoor Fire Smoke (CC BY 4.0, Arya Krisna Putra), видео NIST (общественное достояние) и наших съёмках.
       Шрифты Golos Text и JetBrains Mono — SIL OFL 1.1, 3D-сцена — ассеты Poly Haven (CC0).</p>
+      <p>© 2026 ООО Фирма «Прометей»</p>
     </div>
   </div>
 </footer>
@@ -192,6 +280,6 @@
   tone();
 })();
 </script>
-<script src="assets/js/site.js?v=e9bd5d37" defer></script>
+<script src="assets/js/site.js?v=2c4ca770" defer></script>
 </body>
 </html>

@@ -99,6 +99,78 @@
     calc.addEventListener("input", update);
     update();
   }
+  // объекты: выбор места в списке меняет ролик; ролики грузятся и играют, только пока видны
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const whenSeen = (v, on) => new IntersectionObserver(([e]) => on(e.isIntersecting), { threshold: 0.25 }).observe(v);
+  const player = document.getElementById("player");
+  if (player) {
+    const v = player.querySelector("video"), box = player.querySelector(".det"), btn = player.querySelector(".pl-btn");
+    const name = player.querySelector(".cam-name"), items = [...player.querySelectorAll("[data-v]")];
+    let now = "sklad", want = !calm, seen = false;
+    const run = () => {
+      if (want && seen) {
+        const src = `assets/video/${now}.mp4`;
+        if (v.getAttribute("src") !== src) v.src = src;
+        v.play().catch(() => { want = false; label(); });
+      } else v.pause();
+    };
+    const label = () => { btn.textContent = want ? "Пауза" : "Смотреть"; };
+    // на складе огонь виден с 4-й секунды ролика
+    const mark = () => { box.hidden = !(now === "sklad" && (v.currentTime >= 4 || !v.getAttribute("src"))); };
+    items.forEach((b) => b.addEventListener("click", () => {
+      now = b.dataset.v;
+      items.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      name.textContent = b.dataset.cam;
+      v.removeAttribute("src"); v.load();
+      v.poster = `assets/video/${now}.webp`;
+      mark(); run();
+    }));
+    btn.addEventListener("click", () => { want = !want; label(); run(); });
+    v.addEventListener("timeupdate", mark);
+    whenSeen(player, (s) => { seen = s; run(); });
+    label(); mark();
+  }
+  document.querySelectorAll("video[data-auto]").forEach((v) => {
+    if (!calm) whenSeen(v, (s) => (s ? v.play().catch(() => {}) : v.pause()));
+  });
+
+  // цены: каждая строка — ключ одной камеры, длина — срок; сумма в камеро-месяцах
+  const keys = document.getElementById("keys");
+  if (keys) {
+    const $ = (id) => document.getElementById(id);
+    const word = (n, one, few, many) => {
+      const d = n % 10, h = n % 100;
+      return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+    };
+    const draw = () => {
+      const f = new FormData(keys);
+      const n = Number(f.get("cams")), m = Number(f.get("months"));
+      $("keys-n").textContent = n;
+      $("keys-sum").textContent = `${n * m} ${word(n * m, "камеро-месяц", "камеро-месяца", "камеро-месяцев")}`;
+      $("keys-how").textContent = `${n} ${word(n, "камера", "камеры", "камер")} × ${m} ${word(m, "месяц", "месяца", "месяцев")}`;
+      $("keys-go").href = `kontakty.html?kamer=${n}&srok=${m}#demo`;
+      const rows = $("keys-rows");
+      rows.style.setProperty("--n", n);
+      rows.style.setProperty("--m", m);
+      while (rows.children.length < n) rows.append(document.createElement("i"));
+      while (rows.children.length > n) rows.lastChild.remove();
+    };
+    keys.addEventListener("input", draw);
+    keys.addEventListener("submit", (e) => e.preventDefault());
+    draw();
+  }
+
+  // заявка: подставить то, что человек уже выбрал на странице цен или партнёров
+  const ask = document.querySelector("form[data-mailto]");
+  if (ask) {
+    const q = new URLSearchParams(location.search);
+    const n = parseInt(q.get("kamer"), 10), m = parseInt(q.get("srok"), 10);
+    if (n > 0 && m > 0) {
+      ask.elements.topic.value = "Расчёт стоимости";
+      ask.elements.msg.value = `Камер: ${n}. Срок: ${m} мес. Объект: `;
+    } else if (q.get("tema") === "partner") ask.elements.topic.value = "Стать партнёром";
+  }
+
   // пульт охраны: шаги в тексте переключают состояние стены камер
   const wall = document.querySelector(".post-wall");
   const steps = document.querySelectorAll(".step");
