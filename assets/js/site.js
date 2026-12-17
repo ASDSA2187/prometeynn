@@ -131,14 +131,16 @@
     if (!calm) whenSeen(v, (s) => (s ? v.play().catch(() => {}) : v.pause()));
   });
 
+  // «1 камера, 2 камеры, 5 камер»
+  const word = (n, one, few, many) => {
+    const d = n % 10, h = n % 100;
+    return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+  };
+
   // цены: каждая строка — ключ одной камеры, длина — срок; сумма в камеро-месяцах
   const keys = document.getElementById("keys");
   if (keys) {
     const $ = (id) => document.getElementById(id);
-    const word = (n, one, few, many) => {
-      const d = n % 10, h = n % 100;
-      return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
-    };
     const draw = () => {
       const f = new FormData(keys);
       const n = Number(f.get("cams")), m = Number(f.get("months"));
@@ -157,6 +159,48 @@
     draw();
   }
 
+  // партнёрам: рамка — объект, клетка — камера; сумма в камеро-месяцах за год
+  const fleet = document.getElementById("fleet");
+  if (fleet) {
+    const $ = (id) => document.getElementById(id);
+    const draw = () => {
+      const f = new FormData(fleet);
+      const o = Number(f.get("objs")), c = Number(f.get("cams")), all = o * c;
+      $("fleet-o").textContent = o;
+      $("fleet-c").textContent = c;
+      $("fleet-sum").textContent = `${(all * 12).toLocaleString("ru")} ${word(all * 12, "камеро-месяц", "камеро-месяца", "камеро-месяцев")} в год`;
+      $("fleet-how").textContent = `${all} ${word(all, "камера", "камеры", "камер")} × 12 месяцев`;
+      $("fleet-go").href = `kontakty.html?tema=partner&obektov=${o}&kamer=${c}#demo`;
+      const pic = $("fleet-pic");
+      pic.innerHTML = `<span>${"<i></i>".repeat(c)}</span>`.repeat(o);
+      // самая крупная клетка, при которой все объекты помещаются в отведённое место
+      for (let s = innerWidth <= 900 ? 18 : 34; s >= 6; s--) {
+        pic.style.setProperty("--s", `${s}px`);
+        if (pic.scrollHeight <= pic.clientHeight) break;
+      }
+    };
+    fleet.addEventListener("input", draw);
+    addEventListener("resize", draw);
+    fleet.addEventListener("submit", (e) => e.preventDefault());
+    draw();
+  }
+
+  // кнопка «Скопировать текст»
+  document.querySelectorAll("[data-copy]").forEach((b) => {
+    const src = document.getElementById(b.dataset.copy), was = b.textContent;
+    b.addEventListener("click", async () => {
+      const text = [...src.children].map((p) => p.textContent.trim()).join("\n\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        b.textContent = "Скопировано";
+      } catch { // браузер не дал доступ к буферу: выделяем, чтобы человек скопировал сам
+        getSelection().selectAllChildren(src);
+        b.textContent = "Текст выделен, нажмите Ctrl+C";
+      }
+      setTimeout(() => { b.textContent = was; }, 3000);
+    });
+  });
+
   // заявка: подставить то, что человек уже выбрал на странице цен или партнёров
   const ask = document.querySelector("form[data-mailto]");
   if (ask) {
@@ -165,7 +209,11 @@
     if (n > 0 && m > 0) {
       ask.elements.topic.value = "Расчёт стоимости";
       ask.elements.msg.value = `Камер: ${n}. Срок: ${m} мес. Объект: `;
-    } else if (q.get("tema") === "partner") ask.elements.topic.value = "Стать партнёром";
+    } else if (q.get("tema") === "partner") {
+      ask.elements.topic.value = "Стать партнёром";
+      const o = parseInt(q.get("obektov"), 10);
+      if (o > 0 && n > 0) ask.elements.msg.value = `Объектов: ${o}. Камер на объекте в среднем: ${n}. Город: `;
+    } else if (q.get("tema") === "podbor") ask.elements.topic.value = "Подбор сервера и камер";
   }
 
   // пульт охраны: шаги в тексте переключают состояние стены камер

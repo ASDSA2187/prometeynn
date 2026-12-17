@@ -264,13 +264,14 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
 
 /* ---------- узкие экраны ---------- */
 .menu > a { white-space: nowrap; }
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .menu { gap: 20px; margin-left: 0; }
 }
-@media (min-width: 901px) and (max-width: 1100px) {
+@media (min-width: 901px) and (max-width: 1180px) {
   .menu > .login { display: none; } /* та же ссылка есть в подвале */
   .menu > .btn-nav { margin-left: auto; }
 }
+@media (min-width: 901px) and (max-width: 960px) { .menu { gap: 15px; } }
 @media (max-width: 1080px) {
   .route { grid-template-columns: 1fr; gap: 30px; }
   .route li { border-top: 0; border-left: 3px solid #3A4757; padding: 0 0 0 30px; }
@@ -451,7 +452,7 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
 .cam-still svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cam-still polygon { fill: rgba(92,168,255,.28); stroke: #8CC2FF; stroke-width: 3; }
 .cam-still circle { fill: #fff; stroke: #2F7FD6; stroke-width: 3; }
-.zone-name { position: absolute; left: 41.1%; top: 33.5%; padding: 4px 8px; border-radius: 4px; background: #D9EAFF; color: #12355C; font: 500 13px/1.3 var(--sans); }
+.zone-name { position: absolute; left: 3.4%; top: 7%; max-width: 21.4%; padding: 4px 8px; border-radius: 4px; background: #D9EAFF; color: #12355C; font: 500 13px/1.3 var(--sans); }
 .hold { margin-top: 24px; --lab: 64px; }
 .hold-row { display: grid; grid-template-columns: var(--lab) 1fr; align-items: center; margin-bottom: 8px; }
 .hold-row b { font-weight: 550; font-size: 15px; }
@@ -586,6 +587,53 @@ section.band.dark.cta-film .lead { color: var(--on-dark); }
 .head-pic { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .head-pic img { border-radius: 16px; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 92% 0; }
 
+.head-pic h1 { font-size: clamp(32px, 3.5vw, 46px); }
+.stats.lined { border-top: 1px solid var(--line); margin-top: 40px; }
+.tasks .card { display: flex; flex-direction: column; }
+.tasks dl { margin: 16px 0 0; display: grid; gap: 16px; }
+.tasks dl > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
+.tasks dt { font-size: 15px; font-weight: 550; color: var(--steel); margin-bottom: 4px; }
+.tasks div + div > dt { color: var(--exit-text); }
+.tasks dd { margin: 0; color: var(--graphite-2); }
+.tasks div + div > dd { color: var(--ink); }
+/* путь подключения: линия с пятью отметками, последняя — тревога */
+.path { list-style: none; counter-reset: p; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.path li { counter-increment: p; position: relative; padding: 32px 24px 0 0; border-top: 2px solid #C3C9CE; }
+.path li::before { content: counter(p); position: absolute; top: -17px; left: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font: 500 14px/32px var(--mono); text-align: center; }
+.path li:last-child::before { background: var(--signal); }
+.path h3 { font-size: 18px; margin-bottom: 8px; }
+.path p { margin: 0; font-size: 16px; color: var(--graphite-2); }
+.keys-set h2 { font-size: 26px; margin: 0; }
+.fleet { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 12px; height: 380px; margin-top: 16px; }
+.fleet span { display: grid; grid-template-columns: repeat(4, var(--s, 10px)); gap: 2px; align-content: start; padding: 6px; background: #fff; border: 1px solid #C3C9CE; border-radius: 4px; }
+.fleet i { width: var(--s, 10px); height: var(--s, 10px); background: var(--signal); border-radius: 1px; }
+
+/* ---------- проектировщикам ---------- */
+.head-note { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+.head-note h1 { font-size: clamp(30px, 3.4vw, 44px); hyphens: manual; }
+.limit.big { margin: 0; padding: 28px 32px; border-left: 0; border-radius: 16px; }
+.limit.big h2 { font-size: 26px; color: var(--signal-dark); }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.plans figure { margin: 0; background: #fff; border-radius: 16px; padding: 24px; display: grid; grid-template-rows: 260px auto; gap: 16px; }
+.plans figcaption { font-size: 16px; color: var(--graphite-2); }
+.plans figcaption b { display: block; color: var(--ink); font-weight: 550; font-size: 18px; margin-bottom: 4px; }
+.plans-note { margin: 24px 0 0; }
+.plan { width: 100%; height: 100%; }
+.plan .floor { fill: #FBFBFC; }
+.plan .za { fill: rgba(200,35,27,.24); } .plan .zb { fill: rgba(47,127,214,.24); }
+.plan .ca { fill: var(--signal); } .plan .cb { fill: #2F7FD6; }
+.plan .cam { stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.plan .rack { fill: #C3C9CE; }
+.plan .walls, .plan .bar { fill: none; stroke: var(--graphite); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.plan .bar { stroke-width: 1.5; }
+.plan text { font-family: var(--sans); fill: var(--graphite-2); }
+.quote { background: var(--concrete); border-radius: 16px; padding: 32px; }
+.quote p { max-width: 62ch; }
+.quote .btn { margin-top: 8px; }
+.pair.twin { align-items: start; }
+.rows.stack { margin-top: 24px; }
+.rows.stack > div { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+
 /* ---------- подвал столбцами ---------- */
 .fcols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
 .fcols h2 { font-size: 15px; font-weight: 550; letter-spacing: 0; margin: 0 0 12px; }
@@ -602,6 +650,13 @@ section.band.dark.cta-film .lead { color: var(--on-dark); }
 @media (max-width: 900px) {
   .pair.even, .pair.even.mid, .keys, .sheet, .player, .head-pic { grid-template-columns: 1fr; gap: 32px; }
   .sheet { padding: 32px 24px; }
+  .head-note { grid-template-columns: 1fr; gap: 32px; }
+  .path { grid-template-columns: 1fr; }
+  .path li { border-top: 0; border-left: 2px solid #C3C9CE; margin-left: 16px; padding: 2px 0 28px 32px; }
+  .path li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .path li::before { top: 0; left: -17px; }
+  .fleet { height: 300px; }
+  .pair.twin { gap: 56px; }
   .head-pic img { aspect-ratio: 16 / 9; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .stats dl { grid-template-columns: 1fr 1fr; }
@@ -617,8 +672,14 @@ section.band.dark.cta-film .lead { color: var(--on-dark); }
   .flow-in, .flow-out { padding: 20px; }
   .cards { grid-template-columns: 1fr; gap: 16px; }
   .cards .card { padding: 24px; }
+  .plans { grid-template-columns: 1fr; }
+  .plans figure { padding: 20px; grid-template-rows: auto auto; }
+  .plans .plan { height: auto; max-height: 280px; }
+  .quote, .limit.big { padding: 24px 20px; }
+  .fleet { gap: 8px; height: 400px; }
+  .fleet span { padding: 4px; }
   .pl-view { margin: 0 -24px; border-radius: 0; }
-  .zone-name { top: auto; bottom: 8px; left: 8px; }
+  .zone-name { top: 4.5%; left: 29%; max-width: none; }
   /* таблица ролей: каждая строка — блок с подписями */
   .roles thead { display: none; }
   .roles, .roles tbody, .roles tr, .roles th, .roles td { display: block; }
