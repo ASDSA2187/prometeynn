@@ -575,9 +575,6 @@ section.band.mist { background: #F6F7F8; }
 .pl-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pl-btn { position: absolute; right: 16px; bottom: 16px; font: 500 14px/1 var(--sans); color: #fff; background: rgba(12,14,16,.72); border: 1px solid rgba(236,238,240,.2); border-radius: 8px; padding: 12px 16px; cursor: pointer; }
 .pl-btn:hover { background: rgba(12,14,16,.9); }
-.places { margin: 24px 0 0; }
-.places dt { font-weight: 550; font-size: 19px; margin-bottom: 4px; }
-.places dd { margin: 0; color: var(--graphite-2); }
 .cta-film { position: relative; overflow: hidden; }
 .cta-film .wrap { position: relative; }
 .cta-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
@@ -618,7 +615,6 @@ section.band.dark.cta-film .lead { color: var(--on-dark); }
   .flow-line { grid-template-columns: 1fr; justify-items: stretch; }
   .flow-line .arr { width: 32px; justify-self: center; transform: rotate(90deg); margin: 8px 0; }
   .flow-in, .flow-out { padding: 20px; }
-  .places > div { padding: 16px 0; }
   .cards { grid-template-columns: 1fr; gap: 16px; }
   .cards .card { padding: 24px; }
   .pl-view { margin: 0 -24px; border-radius: 0; }
