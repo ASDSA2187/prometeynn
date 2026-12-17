@@ -331,7 +331,7 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
 .film-copy { position: absolute; z-index: 2; left: 0; right: 0; bottom: 12vh; opacity: 0; transform: translateY(12px);
   transition: opacity .4s var(--ease), transform .4s var(--ease); pointer-events: none; }
 .film-copy.on { opacity: 1; transform: none; pointer-events: auto; }
-.film-copy h1 { color: #fff; max-width: 7.6em; margin-bottom: 24px; font-size: clamp(40px, 5.2vw, 80px); line-height: 1.02; letter-spacing: -0.035em; }
+.film-copy h1 { color: #fff; max-width: 14.5em; margin-bottom: 24px; font-size: clamp(24px, 1.2vw + 20.4px, 46px); line-height: 1.12; letter-spacing: -0.025em; }
 .film-copy h2 { color: #fff; max-width: 10em; margin-bottom: 16px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -0.03em; }
 .film-copy .lead { color: #C9CED3; max-width: 23em; }
 .film-copy .small { color: #8F979E; font-size: 13px; line-height: 1.5; max-width: 34em; margin-top: 24px; }
@@ -640,6 +640,6 @@ section.band.dark.cta-film .lead { color: var(--on-dark); }
 }
 /* низкий экран: первому экрану важнее заголовок и кнопки */
 @media (max-height: 760px) { .trust { display: none; } }
-@media (max-height: 760px) and (max-width: 900px) {
+@media (max-width: 600px), (max-height: 760px) and (max-width: 900px) {
   .film-mon::before { background: linear-gradient(0deg, rgba(12,14,16,.94) 0, rgba(12,14,16,.82) 60%, rgba(12,14,16,.55) 80%, rgba(12,14,16,.6) 100%); }
 }
