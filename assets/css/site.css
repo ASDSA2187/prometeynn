@@ -380,7 +380,6 @@ input[type=range] { padding: 0; border: 0; accent-color: var(--signal); }
 .wt .dot { width: 7px; height: 7px; }
 .wt .det { opacity: 0; transition: opacity .3s; border-width: 1.5px; }
 .wt .det span { font-size: 10px; padding: 3px 4px; }
-.wt .nosig { position: absolute; inset: 0; display: grid; place-items: center; font: 500 12px/1.5 var(--mono); color: #7D858C; text-align: center; background: #101215; }
 .wt .meter { position: absolute; right: 10px; bottom: 10px; padding: 6px 8px; border-radius: 4px; background: rgba(12,14,16,.82); font: 500 12px/1 var(--mono); color: #FFC24A; opacity: 0; transition: opacity .3s; }
 .wall-bar { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 12px 14px; font: 400 12px/1.3 var(--mono); color: #8F979E; border-top: 1px solid var(--hair); }
 .wall-bar b { color: var(--on-dark); font-weight: 500; }
