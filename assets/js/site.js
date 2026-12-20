@@ -127,6 +127,15 @@
     whenSeen(player, (s) => { seen = s; run(); });
     label();
   }
+  // ролик о Прометее: большая кнопка по центру; после запуска — обычные кнопки плеера
+  const rolik = document.getElementById("rolik");
+  if (rolik) {
+    const v = rolik.querySelector("video"), go = rolik.querySelector(".rolik-play");
+    go.addEventListener("click", () => { v.controls = true; v.play().catch(() => {}); });
+    v.addEventListener("play", () => rolik.classList.add("on"));
+    v.addEventListener("pause", () => { if (!v.seeking) rolik.classList.remove("on"); });
+    v.addEventListener("ended", () => rolik.classList.remove("on"));
+  }
   document.querySelectorAll("video[data-auto]").forEach((v) => {
     if (!calm) whenSeen(v, (s) => (s ? v.play().catch(() => {}) : v.pause()));
   });
