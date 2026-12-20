@@ -538,6 +538,8 @@ section.band.mist { background: #F6F7F8; }
 .about { text-align: center; }
 .about p { max-width: 36em; margin: 0 auto; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.55; color: var(--graphite-2); }
 .about b { font-weight: 550; color: var(--ink); }
+.about-film { display: block; width: 100%; max-width: 960px; height: auto; aspect-ratio: 16 / 9; margin: 48px auto 0;
+  border-radius: 12px; background: #15181B; }
 .mid-head { text-align: center; margin-bottom: 40px; }
 .mid-head h2 { margin-bottom: 12px; }
 .mid-head .lead { margin: 0 auto; max-width: 34em; }
