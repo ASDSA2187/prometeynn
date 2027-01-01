@@ -32,6 +32,31 @@
   // если его нет или он не ответил, письмо собирается в почтовой программе посетителя
   document.querySelectorAll("form[data-mailto]").forEach((form) => {
     const show = (name) => form.querySelectorAll(".formmsg").forEach((m) => m.classList.toggle("on", m.classList.contains(name)));
+    // «Я не робот»: браузер решает задачу сервера (см. human() в server/zayavka.py)
+    const robot = form.querySelector("[data-robot]");
+    const state = (text) => { if (robot) robot.closest("label").querySelector('[role="status"]').textContent = text; };
+    const solve = async () => {
+      state("— проверяем…");
+      const r = await fetch(`${form.dataset.post}/zadacha`, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const t = await r.json(), enc = new TextEncoder();
+      for (let from = 0; from <= t.max; from += 500) {
+        const part = await Promise.all(Array.from({ length: 500 }, (_, i) => crypto.subtle.digest("SHA-256", enc.encode(t.salt + (from + i)))));
+        const i = part.findIndex((d) => Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, "0")).join("") === t.hash);
+        if (i >= 0) {
+          state("— проверено");
+          return [t.salt, t.until, t.hash, t.sign, from + i].join(".");
+        }
+      }
+      throw new Error("zadacha");
+    };
+    let proof = null;
+    const prove = () => {
+      proof = solve();
+      proof.catch(() => state(""));
+      return proof;
+    };
+    robot?.addEventListener("change", () => { if (robot.checked && !proof) prove(); });
     const mail = () => {
       const lines = [];
       for (const [k, v] of new FormData(form).entries()) {
@@ -49,13 +74,21 @@
       const button = form.querySelector('[type="submit"]');
       button.disabled = true;
       try {
-        const r = await fetch(form.dataset.post, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+        const send = async (answer) => {
+          const data = new URLSearchParams(new FormData(form));
+          data.set("robot", answer);
+          return fetch(form.dataset.post, { method: "POST", body: data });
+        };
+        let r = await send(await (proof || prove()));
+        if (r.status === 403) r = await send(await prove()); // страница была открыта долго — задача устарела
         if (!r.ok) throw new Error(r.status);
         form.reset();
+        state("");
         show("sent");
       } catch {
         mail();
       } finally {
+        proof = null;
         button.disabled = false;
       }
     });
