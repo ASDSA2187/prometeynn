@@ -30,33 +30,101 @@
 
   // форма заявки: data-post — отправка через сервер сайта (server/zayavka.py);
   // если его нет или он не ответил, письмо собирается в почтовой программе посетителя
+  const solve = async (t) => { // число n, для которого sha256(salt + n) равен hash
+    const enc = new TextEncoder();
+    for (let from = 0; from <= t.max; from += 500) {
+      const part = await Promise.all(Array.from({ length: 500 }, (_, i) => crypto.subtle.digest("SHA-256", enc.encode(t.salt + (from + i)))));
+      const i = part.findIndex((d) => Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, "0")).join("") === t.hash);
+      if (i >= 0) return [t.salt, t.until, t.hash, t.sign, from + i].join(".");
+    }
+    throw new Error("zadacha");
+  };
+  // показывает окно и возвращает пропуск; null — посетитель закрыл окно
+  const puzzle = (box, url) => new Promise((done, fail) => {
+    const bar = box.querySelector("input"), pic = box.querySelector(".pz-pic"), note = box.querySelector(".pz-msg");
+    const [back, piece] = pic.querySelectorAll("img");
+    const end = new AbortController(), on = (el, name, fn) => el.addEventListener(name, fn, { signal: end.signal });
+    let task = null, answer = null, pass = null, moves = 0, grab = null;
+    const move = () => { if (task) piece.style.left = `${(bar.value / task.w) * 100}%`; };
+    const load = async (text) => {
+      task = null;
+      bar.disabled = true;
+      const r = await fetch(url, { cache: "no-store" });
+      if (r.status === 429) { note.textContent = "Слишком много попыток. Подождите 10 минут или напишите нам на почту."; return; }
+      if (!r.ok) throw new Error(r.status);
+      const t = await r.json();
+      answer = solve(t);
+      answer.catch(() => {});
+      back.src = t.back;
+      piece.src = t.piece;
+      piece.style.top = `${(t.y / t.h) * 100}%`;
+      bar.max = t.w - t.p;
+      bar.value = 0;
+      task = t;
+      move();
+      bar.disabled = false;
+      bar.focus({ preventScroll: true });
+      note.textContent = text;
+    };
+    const broken = (e) => { fail(e); box.close(); };
+    const check = async () => {
+      if (!task || bar.value < 10) return;
+      const x = bar.value;
+      task = null;
+      bar.disabled = true;
+      note.textContent = "Проверяем…";
+      try {
+        const r = await fetch(url, { method: "POST", body: new URLSearchParams({ robot: await answer, x }) });
+        if (r.status === 403) return await load("Не совпало. Попробуйте на новой картинке.");
+        if (!r.ok) throw new Error(r.status);
+        pass = (await r.json()).robot;
+        box.close();
+      } catch (e) { broken(e); }
+    };
+    on(box, "close", () => { end.abort(); done(pass); });
+    on(box.querySelector("[data-close]"), "click", () => box.close());
+    on(box.querySelector("[data-new]"), "click", () => load("").catch(broken));
+    // ползунок: отпустили после перетаскивания — проверяем; с клавиатуры — по Enter
+    on(bar, "pointerdown", () => { moves = 0; });
+    on(bar, "keydown", (e) => { moves = -1e6; if (e.key === "Enter") { e.preventDefault(); check(); } });
+    on(bar, "input", () => { moves += 1; move(); });
+    on(bar, "change", () => { if (moves > 1) check(); });
+    // кусочек можно тянуть и за саму картинку
+    on(pic, "pointerdown", (e) => {
+      if (!task) return;
+      e.preventDefault();
+      grab = { from: e.clientX, value: Number(bar.value) };
+      pic.setPointerCapture(e.pointerId);
+    });
+    on(pic, "pointermove", (e) => {
+      if (!grab || !task) return;
+      bar.value = grab.value + ((e.clientX - grab.from) / pic.clientWidth) * task.w;
+      move();
+    });
+    on(pic, "pointerup", (e) => { if (grab && Math.abs(e.clientX - grab.from) > 4) check(); grab = null; });
+    on(pic, "pointercancel", () => { grab = null; });
+    note.textContent = "";
+    box.showModal();
+    load("").catch(broken);
+  });
   document.querySelectorAll("form[data-mailto]").forEach((form) => {
     const show = (name) => form.querySelectorAll(".formmsg").forEach((m) => m.classList.toggle("on", m.classList.contains(name)));
-    // «Я не робот»: браузер решает задачу сервера (см. human() в server/zayavka.py)
-    const robot = form.querySelector("[data-robot]");
-    const state = (text) => { if (robot) robot.closest("label").querySelector('[role="status"]').textContent = text; };
-    const solve = async () => {
-      state("— проверяем…");
-      const r = await fetch(`${form.dataset.post}/zadacha`, { cache: "no-store" });
-      if (!r.ok) throw new Error(r.status);
-      const t = await r.json(), enc = new TextEncoder();
-      for (let from = 0; from <= t.max; from += 500) {
-        const part = await Promise.all(Array.from({ length: 500 }, (_, i) => crypto.subtle.digest("SHA-256", enc.encode(t.salt + (from + i)))));
-        const i = part.findIndex((d) => Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, "0")).join("") === t.hash);
-        if (i >= 0) {
-          state("— проверено");
-          return [t.salt, t.until, t.hash, t.sign, from + i].join(".");
-        }
-      }
-      throw new Error("zadacha");
+    // «Я не робот»: окно с картинкой, кусочек нужно сдвинуть на место (проверяет server/zayavka.py); pass — пропуск на одну заявку
+    const robot = form.querySelector("[data-robot]"), box = document.querySelector("dialog.puzzle");
+    let pass = null;
+    const mark = () => {
+      if (robot) robot.closest("label").querySelector('[role="status"]').textContent = robot.checked && pass ? "— проверено" : "";
     };
-    let proof = null;
-    const prove = () => {
-      proof = solve();
-      proof.catch(() => state(""));
-      return proof;
+    const prove = async () => {
+      pass = await puzzle(box, `${form.dataset.post}/zadacha`);
+      robot.checked = Boolean(pass);
+      mark();
+      return pass;
     };
-    robot?.addEventListener("change", () => { if (robot.checked && !proof) prove(); });
+    robot?.addEventListener("change", () => {
+      if (robot.checked && !pass) prove().catch(mark); // сервер не ответил: галочка остаётся, заявка уйдёт письмом
+      else mark();
+    });
     const mail = () => {
       const lines = [];
       for (const [k, v] of new FormData(form).entries()) {
@@ -74,21 +142,26 @@
       const button = form.querySelector('[type="submit"]');
       button.disabled = true;
       try {
-        const send = async (answer) => {
+        const send = () => {
           const data = new URLSearchParams(new FormData(form));
-          data.set("robot", answer);
+          data.set("robot", pass);
+          pass = null;
           return fetch(form.dataset.post, { method: "POST", body: data });
         };
-        let r = await send(await (proof || prove()));
-        if (r.status === 403) r = await send(await prove()); // страница была открыта долго — задача устарела
+        if (!pass && !(await prove())) return;
+        let r = await send();
+        if (r.status === 403) { // страница была открыта долго — пропуск устарел
+          if (!(await prove())) return;
+          r = await send();
+        }
         if (!r.ok) throw new Error(r.status);
         form.reset();
-        state("");
         show("sent");
       } catch {
         mail();
       } finally {
-        proof = null;
+        robot.checked = Boolean(pass);
+        mark();
         button.disabled = false;
       }
     });
