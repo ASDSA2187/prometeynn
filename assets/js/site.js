@@ -28,22 +28,36 @@
     });
   });
 
-  // форма заявки: сайт без сервера, письмо собирается в почтовой программе посетителя
-  // shortcut: заявка уходит через mailto; если понадобится приём без почтовой программы — обработчик на сервере
+  // форма заявки: data-post — отправка через сервер сайта (server/zayavka.py);
+  // если его нет или он не ответил, письмо собирается в почтовой программе посетителя
   document.querySelectorAll("form[data-mailto]").forEach((form) => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
+    const show = (name) => form.querySelectorAll(".formmsg").forEach((m) => m.classList.toggle("on", m.classList.contains(name)));
+    const mail = () => {
       const lines = [];
-      for (const [k, v] of data.entries()) {
-        const label = form.querySelector(`[name="${k}"]`)?.dataset.label || k;
-        if (String(v).trim()) lines.push(`${label}: ${v}`);
+      for (const [k, v] of new FormData(form).entries()) {
+        const label = form.querySelector(`[name="${k}"]`)?.dataset.label;
+        if (label && String(v).trim()) lines.push(`${label}: ${v}`);
       }
       const subject = form.dataset.subject || "Заявка с сайта Прометея";
       location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-      const msg = form.querySelector(".formmsg");
-      if (msg) msg.classList.add("on");
+      show("mail");
+    };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      if (!form.dataset.post) return mail();
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = true;
+      try {
+        const r = await fetch(form.dataset.post, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        show("sent");
+      } catch {
+        mail();
+      } finally {
+        button.disabled = false;
+      }
     });
   });
 
